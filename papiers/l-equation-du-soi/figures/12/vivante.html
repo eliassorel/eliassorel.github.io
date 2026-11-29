@@ -1,0 +1,189 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>À qui revient l'écart</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Figure 13 du papier : fond de page clair (photocopiable), zones de tracé et écrins nuit, chiffres en or. */
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#14122b;--nuit2:#120f29;--or:#d8b25a;--orT:#8a6a1c;--soi:#3fc28f;--autre:#a78bff;--mil:#a8a4bd;--sim:#3b6fd1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;--sim:#7fa3ff;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;--sim:#7fa3ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:"Cormorant Garamond",serif;font-size:1.45rem;margin:0;line-height:1.15}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.sim{display:inline-block;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;color:#fff;background:var(--sim);vertical-align:middle}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.plot{background:var(--nuit);border-radius:12px;padding:8px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.eq{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--mute);overflow-wrap:anywhere}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{font-size:.85rem;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--or);min-height:32px}
+.ecrins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ecrin{background:var(--nuit2);color:#e8e6f6;border-radius:8px;padding:10px 10px;min-width:0}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.ecrin .k{font-size:.76rem;color:#b9b5d6;overflow-wrap:anywhere}
+.ecrin .k b{font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+.btns button[aria-pressed="true"]{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+.lecture{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.lecture .g{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;color:var(--orT)}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+.etat{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--mute)}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 13 · L'Équation du soi · à qui revient l'écart · 23/10/2026</span>
+  <h1>À qui revient l'écart</h1>
+  <p>J'agis, puis un retour arrive. La copie de ma commande avait prédit ce retour. L'écart lu entre les deux, δ = e − ê, peut venir de moi, d'un autre ou du milieu. La page lit à qui il revient, épisode après épisode. <span class="sim">SIMULÉ</span> Tout ce qui bouge ici est calculé par la page, à partir d'un modèle. Ce ne sont pas des données.</p>
+
+  <div class="grid">
+    <section class="col" aria-labelledby="hA">
+      <span class="lab">A · un épisode · SIMULÉ</span>
+      <h2 id="hA">Un écart, trois lectures</h2>
+      <p class="cap">Trois courbes de vraisemblance L_k(δ). <b style="color:var(--soi)">Soi</b> colle à un δ proche de 0. <b style="color:var(--autre)">Autre</b> colle à un δ décalé. <b style="color:var(--mil)">Milieu</b> est un bruit large. Bouge δ : les trois π se lisent en direct, avec les ρ du panneau B.</p>
+      <div class="plot"><svg id="svA" viewBox="0 0 600 290" role="img" aria-label="Trois courbes de vraisemblance et le curseur delta"></svg></div>
+      <div class="ctl">
+        <label for="dl">δ lu = <span id="dv" class="etat">0,00</span></label>
+        <input id="dl" type="range" min="-3" max="3" step="0.01" value="0">
+      </div>
+      <div class="ecrins" id="ecA"></div>
+      <p class="eq">π_k = ρ_k · L_k(δ) / Σ_j ρ_j · L_j(δ)</p>
+    </section>
+
+    <section class="col" aria-labelledby="hB">
+      <span class="lab">B · une suite d'épisodes · SIMULÉ</span>
+      <h2 id="hB">ρ glisse, un épisode à la fois</h2>
+      <p class="cap">Un épisode toutes les 0,8 s. Chaque épisode donne un δ, ses π, puis ρ bouge d'un pas lent. Chaque épisode n'est lu qu'une fois.</p>
+      <div class="btns" role="group" aria-label="Le monde autour de l'action">
+        <button id="bSeul" aria-pressed="true">🧍 seul</button>
+        <button id="bAutre" aria-pressed="false">🤝 l'autre répond</button>
+        <button id="bPause" aria-pressed="false">⏸ pause</button>
+      </div>
+      <div class="plot"><svg id="svB" viewBox="0 0 600 370" role="img" aria-label="Évolution des trois rho au fil des épisodes"></svg></div>
+      <div class="ecrins" id="ecB"></div>
+      <p class="eq">ρ_k,n+1 = ρ_k,n + α · (π_k,n − ρ_k,n) · α = 0,12</p>
+      <p class="etat" id="etat"></p>
+    </section>
+  </div>
+
+  <div class="lecture">
+    <span class="lab">Lecture</span>
+    <p class="g" id="lect">Le tu entre quand au moins une réponse revient de l'autre à mon action.</p>
+    <p class="cap">π_soi, c'est la réafférence : ce qui revient comme la copie l'avait prédit se lit «&nbsp;à&nbsp;moi&nbsp;». Seul, presque tout l'écart revient à soi ou au milieu, et ρ_autre descend vers son plancher. Dès que des retours arrivent décalés, la part «&nbsp;autre&nbsp;» prend sa place dans ρ. La lecture ne pousse rien : elle range l'écart.</p>
+  </div>
+
+  <p class="pierre">« S'il y a un je, c'est qu'il y a un tu. »<br><span class="sig">Elias Sorel, 2026</span></p>
+
+  <p class="cap">MODÈLE, partie II. Tout est SIMULÉ : les formes des L_k, leurs centres et leurs largeurs sont choisis pour la figure (soi : centre 0, largeur 0,25 ; autre : centre 1,4, largeur 0,40 ; milieu : centre 0, largeur 1,30). Épisodes tirés au hasard par la page. Seul : 80&nbsp;% retours comme prévu, 20&nbsp;% bruit du milieu. L'autre répond : 45&nbsp;% comme prévu, 40&nbsp;% réponses de l'autre (décalées, et arrivées après coup), 15&nbsp;% bruit. Pas de la mise à jour : α = 0,12 ; plancher de chaque ρ : 0,02, puis les trois ρ sont ramenés à une somme de 1. Aucune mesure, aucune source externe.</p>
+</div>
+
+<script>
+(function(){
+const ns='http://www.w3.org/2000/svg';
+const fmt=(x,d=2)=>x.toFixed(d).replace('.',',');
+const K=[{id:'soi',n:'soi',c:'#3fc28f',mu:0,s:.25},{id:'autre',n:'autre',c:'#a78bff',mu:1.4,s:.40},{id:'mil',n:'milieu',c:'#a8a4bd',mu:0,s:1.30}];
+const gauss=(d,mu,s)=>Math.exp(-((d-mu)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+const L=d=>K.map(k=>gauss(d,k.mu,k.s));
+let rho=[.70,.05,.25];
+const post=(d,r)=>{const w=L(d).map((l,i)=>l*r[i]);const z=w.reduce((a,b)=>a+b,0)||1e-12;return w.map(v=>v/z);};
+const ALPHA=.12,FLOOR=.02;
+function mk(sv){return (t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;};}
+const txt=(el,x,y,s,o={})=>{const e=el('text',{x,y,fill:'#b9b5d6','font-size':18,'font-family':'Inter, sans-serif',...o});e.textContent=s;return e;};
+
+/* ---------- A ---------- */
+const svA=document.getElementById('svA'),elA=mk(svA);
+const AX0=40,AX1=580,AY0=236,AY1=30,DMIN=-3,DMAX=3,LMAX=1.7;
+const ax=d=>AX0+(d-DMIN)/(DMAX-DMIN)*(AX1-AX0),ay=v=>AY0-v/LMAX*(AY0-AY1);
+elA('line',{x1:AX0,y1:AY0,x2:AX1,y2:AY0,stroke:'#3a3570'});
+[-3,-2,-1,0,1,2,3].forEach(d=>{elA('line',{x1:ax(d),y1:AY0,x2:ax(d),y2:AY0+5,stroke:'#3a3570'});txt(elA,ax(d),AY0+20,String(d).replace('-','−'),{'text-anchor':'middle','font-size':17});});
+txt(elA,AX1,AY0+40,'δ = e − ê',{'text-anchor':'end','font-family':'JetBrains Mono, monospace','font-size':17,fill:'#8f88c9'});
+txt(elA,AX0,AY0+40,'SIMULÉ',{'font-family':'JetBrains Mono, monospace','font-size':16,fill:'#7fa3ff'});
+K.forEach((k,i)=>{let d='';for(let x=DMIN;x<=DMAX+1e-9;x+=.02)d+=(x===DMIN?'M':'L')+ax(x).toFixed(1)+' '+ay(gauss(x,k.mu,k.s)).toFixed(1);
+ elA('path',{d:d+`L${ax(DMAX)} ${AY0}L${ax(DMIN)} ${AY0}Z`,fill:k.c,opacity:.10});
+ elA('path',{d,fill:'none',stroke:k.c,'stroke-width':3,'stroke-linejoin':'round'});});
+txt(elA,ax(0)-8,ay(gauss(0,0,.25))+4,'L_soi',{fill:'#3fc28f','text-anchor':'end','font-weight':600});
+txt(elA,ax(1.4)+30,ay(gauss(1.4,1.4,.4))+14,'L_autre',{fill:'#a78bff','font-weight':600});
+txt(elA,ax(-2.2),ay(gauss(-2.2,0,1.3))-8,'L_milieu',{fill:'#a8a4bd','font-weight':600,'text-anchor':'middle'});
+const cur=elA('line',{x1:ax(0),y1:AY1,x2:ax(0),y2:AY0,stroke:'#d8b25a','stroke-width':2,'stroke-dasharray':'5 4'});
+const curT=txt(elA,ax(0),AY1-6,'δ',{fill:'#d8b25a','text-anchor':'middle','font-family':'JetBrains Mono, monospace'});
+const dots=K.map(k=>elA('circle',{r:6,fill:k.c,stroke:'#14122b','stroke-width':2}));
+const ecA=document.getElementById('ecA');
+ecA.innerHTML=K.map(k=>`<div class="ecrin"><div class="n" data-a="${k.id}">0</div><div class="k"><b style="color:${k.c}">π_${k.n}</b></div><svg viewBox="0 0 100 8" style="width:100%;height:8px;display:block;margin-top:6px"><rect width="100" height="8" rx="4" fill="#2a2550"/><rect data-ab="${k.id}" width="0" height="8" rx="4" fill="${k.c}"/></svg></div>`).join('');
+const dl=document.getElementById('dl'),dv=document.getElementById('dv');
+function drawA(){const d=+dl.value,p=post(d,rho),l=L(d);
+ dv.textContent=fmt(d).replace('-','−');cur.setAttribute('x1',ax(d));cur.setAttribute('x2',ax(d));curT.setAttribute('x',ax(d));
+ K.forEach((k,i)=>{dots[i].setAttribute('cx',ax(d));dots[i].setAttribute('cy',ay(l[i]));
+  ecA.querySelector(`[data-a="${k.id}"]`).textContent=fmt(p[i]);ecA.querySelector(`[data-ab="${k.id}"]`).setAttribute('width',(p[i]*100).toFixed(1));});}
+dl.addEventListener('input',drawA);
+
+/* ---------- B ---------- */
+const svB=document.getElementById('svB'),elB=mk(svB);
+const N=60,BX0=56,BX1=505,BY0=200,BY1=40,SY0=300,SY1=240;
+const bx=i=>BX0+i/(N-1)*(BX1-BX0),by=v=>BY0-v*(BY0-BY1);
+[0,.5,1].forEach(v=>{elB('line',{x1:BX0,y1:by(v),x2:585,y2:by(v),stroke:'#2a2550','stroke-dasharray':v===.5?'4 4':''});txt(elB,BX0-8,by(v)+4,fmt(v,1),{'text-anchor':'end','font-size':16});});
+txt(elB,BX0,BY1-14,'ρ_k, part de chaque cause',{'font-size':18,fill:'#8f88c9'});
+txt(elB,585,BY0+26,'les 60 derniers épisodes →',{'text-anchor':'end','font-size':16,fill:'#8f88c9'});
+/* bande des δ reçus */
+const dx=d=>BX0+(Math.max(-3,Math.min(3,d))+3)/6*(585-BX0);
+elB('rect',{x:BX0,y:SY1,width:585-BX0,height:SY0-SY1,rx:6,fill:'#1d1a3d'});
+elB('line',{x1:dx(0),y1:SY1,x2:dx(0),y2:SY0,stroke:'#3fc28f','stroke-dasharray':'3 4',opacity:.6});
+elB('line',{x1:dx(1.4),y1:SY1,x2:dx(1.4),y2:SY0,stroke:'#a78bff','stroke-dasharray':'3 4',opacity:.6});
+txt(elB,BX0,SY0+24,'δ reçus (les 12 derniers)',{'font-size':16,fill:'#8f88c9'});
+txt(elB,dx(0),SY0+24,'0',{'font-size':16,'text-anchor':'middle',fill:'#3fc28f'});
+txt(elB,dx(1.4),SY0+24,'1,4',{'font-size':16,'text-anchor':'middle',fill:'#a78bff'});
+txt(elB,585,SY0+52,'SIMULÉ',{'text-anchor':'end','font-family':'JetBrains Mono, monospace','font-size':16,fill:'#7fa3ff'});
+const lines=K.map(k=>elB('path',{fill:'none',stroke:k.c,'stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round'}));
+const heads=K.map(k=>elB('circle',{r:5,fill:k.c}));
+const tags=K.map(k=>txt(elB,0,0,k.n,{fill:k.c,'font-weight':600,'font-size':18,'text-anchor':'start'}));
+const gDots=elB('g',{});
+const ecB=document.getElementById('ecB');
+ecB.innerHTML=K.map(k=>`<div class="ecrin"><div class="n" data-b="${k.id}">0</div><div class="k"><b style="color:${k.c}">ρ_${k.n}</b></div></div>`).join('');
+const etat=document.getElementById('etat'),lect=document.getElementById('lect');
+let hist=[rho.slice()],recents=[],n=0,mode='seul',autreRecu=0,paused=false;
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function tirer(){const r=Math.random();const pr=mode==='seul'?[.80,0,.20]:[.45,.40,.15];
+ let k=r<pr[0]?0:r<pr[0]+pr[1]?1:2;return {k,d:K[k].mu+K[k].s*randn()};}
+function drawB(){
+ K.forEach((k,i)=>{let d='';hist.forEach((h,j)=>{const x=bx(j+(N-hist.length));d+=(j?'L':'M')+x.toFixed(1)+' '+by(h[i]).toFixed(1);});
+  lines[i].setAttribute('d',d);const last=hist[hist.length-1][i];heads[i].setAttribute('cx',bx(N-1));heads[i].setAttribute('cy',by(last));
+  ecB.querySelector(`[data-b="${k.id}"]`).textContent=fmt(last);});
+ /* étiquettes sans chevauchement */
+ const ys=K.map((k,i)=>({i,y:by(hist[hist.length-1][i])})).sort((a,b)=>a.y-b.y);
+ for(let j=1;j<ys.length;j++)if(ys[j].y-ys[j-1].y<20)ys[j].y=ys[j-1].y+20;
+ ys.forEach(o=>{tags[o.i].setAttribute('x',bx(N-1)+12);tags[o.i].setAttribute('y',o.y+6);});
+ gDots.replaceChildren();
+ recents.forEach((e,j)=>{const a=(j+1)/recents.length;const c=document.createElementNS(ns,'circle');
+  c.setAttribute('cx',dx(e.d));c.setAttribute('cy',SY1+8+((e.n*7)%(SY0-SY1-16)));c.setAttribute('r',j===recents.length-1?7:4.5);
+  c.setAttribute('fill',K[e.k].c);c.setAttribute('opacity',(.25+.75*a).toFixed(2));gDots.appendChild(c);});
+ const last=recents[recents.length-1];
+ etat.textContent=last?`épisode n° ${n} · δ = ${fmt(last.d).replace('-','−')} · π_soi ${fmt(last.p[0])} · π_autre ${fmt(last.p[1])} · π_milieu ${fmt(last.p[2])} · lu 1 fois`:'épisode n° 0';
+ lect.textContent=autreRecu>0&&mode==='autre'
+  ?`Le tu entre quand au moins une réponse revient de l'autre à mon action. Ici, ${autreRecu} réponse${autreRecu>1?'s':''} de l'autre déjà reçue${autreRecu>1?'s':''} : ρ_autre = ${fmt(rho[1])}.`
+  :`Le tu entre quand au moins une réponse revient de l'autre à mon action. Seul, aucune ne revient : ρ_autre = ${fmt(rho[1])}, et il descend vers son plancher.`;
+ drawA();}
+function step(){const e=tirer();const p=post(e.d,rho);
+ rho=rho.map((r,i)=>Math.max(FLOOR,r+ALPHA*(p[i]-r)));const z=rho.reduce((a,b)=>a+b,0);rho=rho.map(r=>r/z);
+ n++;if(e.k===1)autreRecu++;
+ recents.push({...e,p,n});if(recents.length>12)recents.shift();
+ hist.push(rho.slice());if(hist.length>N)hist.shift();drawB();}
+const bS=document.getElementById('bSeul'),bA=document.getElementById('bAutre'),bP=document.getElementById('bPause');
+function setMode(m){mode=m;bS.setAttribute('aria-pressed',m==='seul');bA.setAttribute('aria-pressed',m==='autre');if(m==='seul')autreRecu=0;drawB();}
+bS.onclick=()=>setMode('seul');bA.onclick=()=>setMode('autre');
+bP.onclick=()=>{paused=!paused;bP.setAttribute('aria-pressed',paused);bP.textContent=paused?'▶ reprendre':'⏸ pause';};
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){paused=true;bP.setAttribute('aria-pressed',true);bP.textContent='▶ reprendre';}
+for(let i=0;i<20;i++)step();
+setInterval(()=>{if(!paused)step();},800);
+drawB();
+})();
+</script>
+
+</body></html>

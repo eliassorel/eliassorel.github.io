@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le soi, une résultante</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Figure 3 du papier : fond de page clair (photocopiable), écrins nuit pour les chiffres. */
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#14122b;--or:#d8b25a;--orT:#8a6a1c;--A:#2f9e74;--B:#3b6fd1;--C:#e07a2f;--vio:#7a5cc9;--rouge:#d2553f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:28px 56px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2.2rem;line-height:1.1;margin:0;text-wrap:balance}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.bains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:700px){.bains{grid-template-columns:1fr}}
+.bain{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.bain h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:1.6rem;line-height:1}
+.bain svg{width:100%;height:auto;display:block}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.ecrin p{color:#b9b5d6;font-size:.84rem}
+.liens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:700px){.liens{grid-template-columns:1fr}}
+.lien{border-left:3px solid var(--vio);padding-left:12px}
+.lien b{font-family:"Cormorant Garamond",serif;font-size:1.2rem}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;border-left:3px solid var(--or);padding-left:14px}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.9rem}
+@media (prefers-reduced-motion: reduce){.bob{animation:none!important}}
+.bob{animation:bob var(--d,3s) ease-in-out infinite alternate}
+@keyframes bob{from{transform:translate(0,-3px)}to{transform:translate(0,3px)}}
+</style>
+<div class="wrap">
+  <span class="lab">Figure 3 · L'Équation du soi · trois bains · 23/10/2026</span>
+  <h1>Le soi, une résultante : trois bains</h1>
+  <p>Chaque molécule a sa propre plage, son propre U. Sa bille flotte dedans, autour de son niveau de base, sans jamais toucher les parois. Le soi ne se lit dans aucune bille : il se lit dans la place moyenne de toutes (S) et dans l'écart entre elles (Δ, paire par paire).</p>
+
+  <div class="bains" id="bains"></div>
+
+  <div class="liens">
+    <div class="lien"><b>A et B : même place, pas le même soi.</b><p class="cap">S = 0,50 dans les deux bains. Mais dans A, les billes s'écartent (Δ = 0,40) ; dans B, elles se tiennent (Δ = 0).</p></div>
+    <div class="lien"><b>B et C : même écart, pas le même soi.</b><p class="cap">Δ = 0 dans les deux. Mais dans C, tout le bain est porté vers le haut de ses plages (S = 0,90).</p></div>
+  </div>
+
+  <p class="pierre">« Le soi n'a pas de valeur propre, il est juste une résultante d'une moyenne, il se lit. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">Lecture d'une bille : sa place dans le U, de 0 (bord gauche, le bas de la plage) à 1 (bord droit, le haut) ; le trait d'or au fond = le niveau de base ; les traits rouges en haut des parois = les rebords. S = moyenne des places ; Δ = 2 / (n (n − 1)) · Σ |u_i − u_j|, sans passer par la moyenne. Valeurs illustratives, pas des données. Les billes bougent légèrement : une bille immobile au fond de son U serait un vivant à moitié éteint.</p>
+</div>
+
+<script>
+(function(){
+const BAINS=[{k:'A',c:'#2f9e74',u:[.2,.5,.8],t:'Les billes s’écartent.'},{k:'B',c:'#3b6fd1',u:[.5,.5,.5],t:'Même place que A. Les billes se tiennent.'},{k:'C',c:'#e07a2f',u:[.9,.9,.9],t:'Même écart que B. Tout le bain est porté vers le haut.'}];
+const MOL=['molécule 1','molécule 2','molécule 3'];
+const ns='http://www.w3.org/2000/svg';
+const fmt=x=>x.toFixed(2).replace('.',',');
+function gini(u){let s=0,n=u.length;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)s+=Math.abs(u[i]-u[j]);return 2*s/(n*(n-1));}
+const host=document.getElementById('bains');
+BAINS.forEach((B,bi)=>{const S=B.u.reduce((a,b)=>a+b,0)/3,D=gini(B.u);
+ const d=document.createElement('div');d.className='bain';
+ d.innerHTML=`<h2 style="color:${B.c}">${B.k}</h2>`;
+ const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 300 170');sv.setAttribute('role','img');sv.setAttribute('aria-label',`Bain ${B.k}`);
+ const el=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;};
+ B.u.forEach((u,i)=>{const x=55+i*95,y=60,w=40,h=48;
+  el('path',{d:`M${x-w},${y-h} C${x-w},${y+h*.9} ${x+w},${y+h*.9} ${x+w},${y-h} Z`,fill:B.c,opacity:.08});
+  el('path',{d:`M${x-w},${y-h} C${x-w},${y+h*.9} ${x+w},${y+h*.9} ${x+w},${y-h}`,fill:'none',stroke:B.c,'stroke-width':2.5});
+  [[x-w,y-h],[x+w,y-h]].forEach(q=>el('line',{x1:q[0]-6,y1:q[1],x2:q[0]+6,y2:q[1],stroke:'#d2553f','stroke-width':2.5}));
+  const bot=y+h*.425;el('line',{x1:x-7,y1:bot,x2:x+7,y2:bot,stroke:'#d8b25a','stroke-width':3});
+  const dv=(u-.5)*2,r=7.5,bx=x+dv*w*.62,by=bot-r-5-Math.abs(dv)*h*.95;
+  const g=el('g',{class:'bob',style:`--d:${2.2+i*.7+bi*.3}s`});
+  el('circle',{cx:bx,cy:by,r,fill:B.c},g);el('circle',{cx:bx-2.5,cy:by-2.5,r:2.2,fill:'#fff',opacity:.6},g);
+  const t=el('text',{x,y:y+h*.425+22,fill:'currentColor','font-size':11,'text-anchor':'middle','font-family':'Inter, sans-serif',opacity:.75});t.textContent=MOL[i];
+  const v=el('text',{x,y:y+h*.425+38,fill:B.c,'font-size':12,'text-anchor':'middle','font-family':'JetBrains Mono, monospace'});v.textContent='u = '+fmt(u);});
+ d.appendChild(sv);
+ const e=document.createElement('div');e.className='ecrin';e.innerHTML=`<div class="n">S = ${fmt(S)} · Δ = ${fmt(D)}</div><p>${B.t}</p>`;d.appendChild(e);
+ host.appendChild(d);});
+})();
+</script>
+
+</body></html>

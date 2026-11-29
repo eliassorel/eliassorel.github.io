@@ -1,0 +1,218 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>La paroi qui bouge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#120f29;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9;--ok:#2f9e74;--sim:#3b6fd1;--mod:#7a5cc9;--rouge:#d2553f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:"Cormorant Garamond",serif;font-size:1.45rem;margin:0;line-height:1.15}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.plot{background:var(--nuit);border-radius:14px;padding:10px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ctl label{font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ctl output{font-family:"JetBrains Mono",monospace;font-weight:400;color:var(--orT)}
+.ctl input[type=range]{width:100%;accent-color:var(--or)}
+.marks{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:.68rem;color:var(--mute);gap:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button{font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+.btns button.on{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+.story{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.story .g{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--orT)}
+.tag{display:inline-block;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:1px}
+.tag.ok{background:var(--ok)}.tag.sim{background:var(--sim)}.tag.mod{background:var(--mod)}
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ecrins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:780px){.ecrins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.ecrins{grid-template-columns:1fr}}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.ecrin .k{font-size:.8rem;color:#b9b5d6}
+.ecrin .s{font-size:.72rem;color:#8f88c9}
+.eq{background:var(--nuit);color:#e8e6f6;border-radius:10px;padding:12px 14px;font-family:"JetBrains Mono",monospace;font-size:.82rem;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+.eq b{color:var(--or);font-weight:400}
+.src{color:var(--mute);font-size:.8rem}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 11 · L'Équation du soi · la paroi qui bouge · 23/10/2026</span>
+  <h1>La paroi qui bouge</h1>
+  <p>Le rebord du U n'est pas fixe. Plus il arrive de molécule, moins il reste de récepteurs, et plus le rebord monte : il faut plus pour sentir. C'est la désensibilisation. Quand l'apport s'arrête, les récepteurs remontent, mais avec du retard. Le magnésium bas, lui, abaisse le rebord de départ.</p>
+
+  <div class="grid">
+    <div class="col">
+      <div class="plot"><svg id="u" viewBox="0 0 620 360" role="img" aria-label="Un U, sa bille et ses deux rebords qui montent avec l'apport"></svg></div>
+      <div class="plot"><svg id="t" viewBox="0 0 620 250" role="img" aria-label="Récepteurs, rebord et apport dans le temps"></svg></div>
+    </div>
+    <div class="panel">
+      <div class="ctl">
+        <label for="d">💧 A · Apport D <output id="dv">0,00</output></label>
+        <input id="d" type="range" min="0" max="1" step="0.05" value="0">
+        <div class="marks"><span>0 (rien n'arrive)</span><span>1 (apport fort)</span></div>
+        <div class="btns">
+          <button id="cut">✂️ Couper l'apport</button>
+          <button id="demo">▶ Scène : apport 0,5 puis arrêt</button>
+          <button id="pause">⏸ Pause</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="m">⚗️ B · Magnésium <output id="mv">dans la plage</output></label>
+        <input id="m" type="range" min="0" max="100" step="1" value="100">
+        <div class="marks"><span>sous la plage</span><span>0,65 · plage · 1,05 mmol/L</span></div>
+      </div>
+      <div class="story" id="story"></div>
+      <div class="live" id="live"></div>
+      <div class="plot"><svg id="r" viewBox="0 0 320 200" role="img" aria-label="Courbe des récepteurs à l'équilibre selon l'apport"></svg></div>
+    </div>
+  </div>
+
+  <div class="eq">
+    <span><span class="tag mod">MODÈLE</span>partie I</span>
+    <span>dR/dt = (R<sub>0</sub> − R)/τ<sub>R</sub> − k<sub>R</sub> · D · R</span>
+    <span>à apport constant : <b>R* = R<sub>0</sub> / (1 + τ<sub>R</sub> · k<sub>R</sub> · D)</b></span>
+    <span>θ<sub>i</sub> = θ<sub>0,i</sub>(Mg) · R<sub>0</sub>/R · un magnésium bas abaisse θ<sub>0</sub></span>
+  </div>
+
+  <span class="lab">Ce qui est mesuré</span>
+  <div class="ecrins">
+    <div class="ecrin"><span><span class="tag ok">ÉTABLI</span></span><div class="n">3 à 4 mois</div><div class="k">Trop d'apport : moins de récepteurs D2 disponibles, encore 3 à 4 mois après l'arrêt.</div><div class="s">Volkow et al. 1993, Synapse</div></div>
+    <div class="ecrin"><span><span class="tag ok">ÉTABLI</span></span><div class="n">+20 à 25 %</div><div class="k">Bloquer longtemps les récepteurs D2 : plus de récepteurs, et un comportement hypersensible. Chez le rat.</div><div class="s">Burt, Creese et Snyder 1977, Science</div></div>
+    <div class="ecrin"><span><span class="tag ok">ÉTABLI</span></span><div class="n">1 nuit · 20 adultes</div><div class="k">1 nuit sans sommeil : moins de récepteurs D2/D3 disponibles dans le striatum ventral.</div><div class="s">Volkow et al. 2012, J Neurosci</div></div>
+    <div class="ecrin"><span><span class="tag ok">ÉTABLI</span></span><div class="n">2 à 5 mV</div><div class="k">Magnésium bas : seuil d'excitabilité abaissé. Coupes de rat.</div><div class="s">Mody et al. 1987, J Neurophysiol</div></div>
+    <div class="ecrin"><span><span class="tag ok">ÉTABLI</span></span><div class="n">−35,8 %</div><div class="k">Magnésium bas : seuil de douleur abaissé de 35,8 %. Chez le rat.</div><div class="s">Dubray et al. 1997, Neuroreport</div></div>
+    <div class="ecrin"><span><span class="tag ok">ÉTABLI</span></span><div class="n">0,65 à 1,05 mmol/L</div><div class="k">Plage du magnésium dans le sang (sérique).</div><div class="s">Jahnen-Dechent et Ketteler 2012, Clin Kidney J</div></div>
+  </div>
+
+  <p class="cap">🔁 Lancez la scène avec le magnésium dans la plage : la bille reste dedans. Glissez le magnésium sous la plage et relancez : le même apport fait déborder la bille, jusqu'à ce que le rebord remonte.</p>
+  <p class="pierre">« Le seuil est la mémoire de ce qui nous a traversés. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">MODÈLE : les équations de la partie I. SIMULÉ : le U, la bille, les courbes et les valeurs en direct sont calculés par la page avec R<sub>0</sub> = 1, τ<sub>R</sub> = 6, k<sub>R</sub> · τ<sub>R</sub> = 1,5 ; l'apport D et le temps sont en unités du modèle, pas en dose ni en jours. ILLUSTRATIF : la hauteur de la bille suit l'apport (0,9 · D), et le rebord de départ θ<sub>0</sub> passe de 0,45 dans la plage à 0,30 au bas du curseur ; seule la plage 0,65 à 1,05 mmol/L est une donnée. La bille ne veut rien : elle monte avec ce qui arrive. ÉTABLI : les écrins du bas, avec leur source.</p>
+  <p class="src">Sources : Volkow et al. 1993, Synapse · Burt, Creese et Snyder 1977, Science · Volkow et al. 2012, J Neurosci · Mody et al. 1987, J Neurophysiol · Dubray et al. 1997, Neuroreport · Jahnen-Dechent et Ketteler 2012, Clin Kidney J.</p>
+</div>
+
+<script>
+(function(){
+const ns='http://www.w3.org/2000/svg';
+const RS=document.getElementById('r');
+const fmt=(x,n=2)=>x.toFixed(n).replace('.',',').replace('-','−');
+const R0=1,TAU=6,KR=1.5/TAU,G=0.9;
+const th0=m=>m>=40?0.45:0.30+0.15*(m/40);          // ILLUSTRATIF
+const st={D:0,R:1,h:0,m:100,t:0,run:true,demo:null,hist:[]};
+const $=id=>document.getElementById(id);
+function el(sv,t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e;}
+function tx(sv,x,y,s,o={}){const k=sv===RS?1:1.7;const a={x,y,fill:'#b9b5d6','font-size':12,'font-family':'Inter, sans-serif',...o};a['font-size']=Math.round(a['font-size']*k);const e=el(sv,'text',a);e.textContent=s;return e;}
+
+/* ---- U ---- */
+const U=$('u'),CX=310,BY=322,SC=230,HW=250,HMAX=1.2;
+const ux=h=>Math.sqrt(Math.max(0,h)/HMAX); // demi-largeur normalisée à la hauteur h
+function drawU(th,th0v,h){U.replaceChildren();
+ // graduations
+ el(U,'line',{x1:40,y1:BY,x2:580,y2:BY,stroke:'#2a2550'});
+ // rebord de départ (pointillé)
+ const y0=BY-th0v*SC;
+ el(U,'line',{x1:40,y1:y0,x2:580,y2:y0,stroke:'#8f88c9','stroke-dasharray':'5 6',opacity:.7});
+ tx(U,20,BY+28,'┅ rebord de départ θ₀',{fill:'#8f88c9','font-size':11});
+ // U jusqu'au rebord
+ const thc=Math.min(th,HMAX),xr=ux(thc);let d='',f='';
+ for(let i=0;i<=60;i++){const xn=-xr+2*xr*i/60,yy=BY-HMAX*xn*xn*SC,X=CX+xn*HW;d+=(i?'L':'M')+X.toFixed(1)+' '+yy.toFixed(1);}
+ el(U,'path',{d:d+' Z',fill:'#7a5cc9',opacity:.14});
+ el(U,'path',{d,fill:'none',stroke:'#a98bff','stroke-width':4,'stroke-linecap':'round'});
+ const yr=BY-thc*SC;
+ [CX-xr*HW,CX+xr*HW].forEach(X=>el(U,'line',{x1:X-14,y1:yr,x2:X+14,y2:yr,stroke:'#ff7a64','stroke-width':4,'stroke-linecap':'round'}));
+ tx(U,CX-xr*HW-18,yr+4,'rebord θ',{fill:'#ff7a64','text-anchor':'end','font-weight':600});
+ // niveau de base
+ el(U,'line',{x1:CX-12,y1:BY,x2:CX+12,y2:BY,stroke:'#d8b25a','stroke-width':4});
+ tx(U,600,BY+28,'▬ niveau de base',{fill:'#d8b25a','text-anchor':'end','font-size':11});
+ // bille
+ const r=11;let bx,by,over=h>th;
+ if(!over){const xn=ux(h);bx=CX+xn*HW;by=BY-h*SC-r-2;}
+ else{bx=CX+xr*HW+r+16;by=yr+r+6;}
+ if(over)el(U,'circle',{cx:bx,cy:by,r:r+6,fill:'none',stroke:'#ff7a64','stroke-width':3});
+ el(U,'circle',{cx:bx,cy:by,r,fill:'#ffd36b'});el(U,'circle',{cx:bx-3,cy:by-3,r:3,fill:'#fff',opacity:.6});
+ if(over)tx(U,Math.min(bx+22,560),by+4,'déborde',{fill:'#ff7a64','font-weight':600});
+ tx(U,604,30,'SIMULÉ',{fill:'#8f88c9','text-anchor':'end','font-family':'JetBrains Mono, monospace','font-size':11});
+ tx(U,16,30,'hauteur de la bille 0,9 · D · rebord θ = θ₀ · R₀/R',{fill:'#8f88c9','font-size':11});
+ return over;}
+
+/* ---- temps ---- */
+const T=$('t'),WIN=40,TX0=44,TX1=604,TY0=196,TY1=50,TYM=1.2;
+const tX=t=>TX0+(t/WIN)*(TX1-TX0),tY=v=>TY0-Math.min(v,TYM)/TYM*(TY0-TY1);
+function drawT(){T.replaceChildren();const H=st.hist;if(!H.length)return;const t1=H[H.length-1].t,ts=Math.max(0,t1-WIN);
+ [0,0.5,1].forEach(v=>{el(T,'line',{x1:TX0,y1:tY(v),x2:TX1,y2:tY(v),stroke:'#2a2550','stroke-dasharray':v===0?'':'4 4'});tx(T,TX0-6,tY(v)+4,fmt(v,1),{'text-anchor':'end','font-size':11});});
+ let a='M'+tX(H[0].t-ts)+' '+TY0;for(const p of H)a+='L'+tX(p.t-ts).toFixed(1)+' '+tY(p.D).toFixed(1);a+='L'+tX(t1-ts)+' '+TY0+'Z';
+ el(T,'path',{d:a,fill:'#d8b25a',opacity:.22});
+ const line=(k,c,w,dash)=>{let d='';H.forEach((p,i)=>d+=(i?'L':'M')+tX(p.t-ts).toFixed(1)+' '+tY(p[k]).toFixed(1));el(T,'path',{d,fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':dash||'','stroke-linejoin':'round'});};
+ line('th','#ff7a64',2.5);line('R','#a98bff',3.5);line('h','#ffd36b',1.5,'3 4');
+ tx(T,TX0,24,'■ apport D',{fill:'#d8b25a','font-size':11});
+ tx(T,TX0+140,24,'━ récepteurs R',{fill:'#a98bff','font-size':11});
+ tx(T,TX0+330,24,'━ rebord θ',{fill:'#ff7a64','font-size':11});
+ tx(T,TX0+480,24,'┅ bille',{fill:'#ffd36b','font-size':11});
+ tx(T,TX0,TY0+40,'SIMULÉ',{fill:'#8f88c9','font-family':'JetBrains Mono, monospace','font-size':11});
+ tx(T,TX1,TY0+40,'temps (unités du modèle) · τ_R = 6 →',{fill:'#8f88c9','text-anchor':'end','font-size':11});}
+
+/* ---- R*(D) ---- */
+const RX0=46,RX1=300,RY0=160,RY1=30;
+const rX=d=>RX0+d*(RX1-RX0),rY=v=>RY0-v*(RY0-RY1);
+function drawR(){RS.replaceChildren();
+ [0,0.5,1].forEach(v=>{el(RS,'line',{x1:RX0,y1:rY(v),x2:RX1,y2:rY(v),stroke:'#2a2550','stroke-dasharray':v?'4 4':''});tx(RS,RX0-6,rY(v)+4,fmt(v,1),{'text-anchor':'end','font-size':11});});
+ [0,0.5,1].forEach(d=>tx(RS,rX(d),RY0+16,fmt(d,1),{'text-anchor':'middle','font-size':11}));
+ let p='';for(let i=0;i<=50;i++){const d=i/50;p+=(i?'L':'M')+rX(d).toFixed(1)+' '+rY(R0/(1+TAU*KR*d)).toFixed(1);}
+ el(RS,'path',{d:p,fill:'none',stroke:'#a98bff','stroke-width':3});
+ const rs=R0/(1+TAU*KR*st.D);
+ el(RS,'circle',{cx:rX(st.D),cy:rY(rs),r:6,fill:'#a98bff'});
+ el(RS,'circle',{cx:rX(st.D),cy:rY(st.R),r:7,fill:'none',stroke:'#ffd36b','stroke-width':2});
+ tx(RS,RX0,18,'R*(D) à apport constant',{fill:'#e8e6f6','font-weight':600});
+ tx(RS,RX1,18,'MODÈLE',{fill:'#8f88c9','text-anchor':'end','font-family':'JetBrains Mono, monospace','font-size':11});
+ tx(RS,RX1,RY0+34,'apport D →',{fill:'#8f88c9','text-anchor':'end','font-size':11});
+ tx(RS,RX0,RY0+34,'● équilibre  ○ R maintenant',{fill:'#8f88c9','font-size':11});}
+
+/* ---- textes ---- */
+let lastMsg='';
+function story(over,th,th0v){const rs=R0/(1+TAU*KR*st.D),lag=Math.abs(st.R-rs);let h2,g,tag='sim';
+ if(over){h2='La bille passe le rebord';g=st.m<40?'Magnésium sous la plage : le rebord de départ est plus bas, le même apport déborde plus tôt.':'L\'apport monte plus vite que les récepteurs ne baissent.';}
+ else if(st.D>0&&lag>0.02){h2='Les récepteurs baissent, le rebord monte';g='Il faut plus pour sentir : c\'est la désensibilisation.';}
+ else if(st.D>0){h2='Équilibre sous apport';g='R est à R*. Le rebord reste haut tant que l\'apport dure.';}
+ else if(lag>0.02){h2='Apport coupé : les récepteurs remontent';g='Lentement, avec le retard τ_R. Le rebord garde la trace de l\'apport.';}
+ else{h2='Repos';g=st.m<40?'Magnésium sous la plage : le rebord de départ est descendu.':'Rien n\'arrive. Les récepteurs sont à R₀, le rebord à sa hauteur de départ.';}
+ const html=`<span class="lab">${st.demo?'Scène en cours':'Lecture en direct'}</span><h2>${h2}</h2><p class="g">${g}</p>`;
+ if(html!==lastMsg){$('story').innerHTML=html;lastMsg=html;}
+ $('live').innerHTML=[['D',fmt(st.D),'apport'],['R',fmt(st.R),'récepteurs'],['θ',fmt(th),'rebord'],['θ₀',fmt(th0v),'rebord de départ']].map(e=>`<div class="ecrin"><span class="s">SIMULÉ</span><div class="n">${e[0]} = ${e[1]}</div><div class="k">${e[2]}</div></div>`).join('');}
+
+/* ---- boucle ---- */
+function setD(v){st.D=v;$('d').value=v;$('dv').textContent=fmt(v);}
+$('d').oninput=e=>{st.demo=null;setD(+e.target.value);};
+$('cut').onclick=()=>{st.demo=null;setD(0);};
+$('m').oninput=e=>{st.m=+e.target.value;$('mv').textContent=st.m>=40?'dans la plage':'sous la plage';};
+$('pause').onclick=()=>{st.run=!st.run;$('pause').textContent=st.run?'⏸ Pause':'▶ Reprendre';$('pause').classList.toggle('on',!st.run);if(st.run)last=performance.now();};
+$('demo').onclick=()=>{st.demo={t0:st.t};st.R=1;st.h=0;st.hist=[];};
+let last=performance.now();
+function step(dt){
+ if(st.demo){const e=st.t-st.demo.t0,v=e<2?0:e<20?0.5:0;if(v!==st.D)setD(v);if(e>40)st.demo=null;}
+ st.R+=dt*((R0-st.R)/TAU-KR*st.D*st.R);
+ st.h+=dt*(G*st.D-st.h)/0.25;
+ st.t+=dt;}
+function frame(now){let dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(st.run){let n=Math.ceil(dt/0.01);for(let i=0;i<n;i++)step(dt/n);}
+ const t0v=th0(st.m),th=t0v*R0/st.R;
+ if(st.run){st.hist.push({t:st.t,D:st.D,R:st.R,th,h:st.h});while(st.hist.length&&st.hist[0].t<st.t-WIN)st.hist.shift();}
+ const over=drawU(th,t0v,st.h);drawT();drawR();story(over,th,t0v);
+ requestAnimationFrame(frame);}
+setD(0);
+// au chargement : on lance la scène pour que la figure vive tout de suite
+st.demo={t0:0};
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

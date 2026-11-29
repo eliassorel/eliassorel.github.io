@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>La porte de l'effort</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Figure 12 du papier : fond de page clair (photocopiable), zones de tracé et écrins nuit. */
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#14122b;--nuit2:#120f29;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9;--ok:#2f9e74;--mod:#3b6fd1;--sim:#c9822b;--rouge:#d2553f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:"Cormorant Garamond",serif;font-size:1.5rem;margin:0;line-height:1.15}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.tag{display:inline-block;font:700 .7rem Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:1px}
+.tag.ok{background:var(--ok)}.tag.mod{background:var(--mod)}.tag.sim{background:var(--sim)}
+.bloc{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.plot{background:var(--nuit2);border-radius:14px;padding:10px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+.ctl label span{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-family:"JetBrains Mono",monospace;color:var(--orT)}
+input[type=range]{width:100%;accent-color:var(--or);min-height:32px}
+.ecrins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.ecrins{grid-template-columns:1fr}}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.ecrin .k{font-size:.8rem;color:#b9b5d6}
+.lect{background:var(--nuit);border-radius:10px;padding:10px 12px;color:#e8e6f6;font-size:.86rem;display:flex;flex-direction:column;gap:6px}
+.lect .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.45rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.bar{height:10px;border-radius:5px;background:#2a2550;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);transition:width .35s ease}
+.bar.in i{background:#8fa2ff}
+.src{color:var(--mute);font-size:.8rem}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 12 · L'Équation du soi · la porte · 23/10/2026</span>
+  <h1>La porte de l'effort</h1>
+  <p>Dans le noyau accumbens, l'entrée est un gradient. La sortie est presque tout ou rien. Tant que l'effort demandé reste petit, la porte ne se voit pas. Elle n'apparaît que quand la demande d'effort crée un déséquilibre.</p>
+
+  <section class="bloc">
+    <span class="lab">A · le rat et les appuis</span>
+    <h2>Aucun écart à 1 appui, un écart qui grandit ensuite</h2>
+    <div class="grid">
+      <div class="plot"><svg id="svA" viewBox="0 0 560 380" role="img" aria-label="Barres schématiques : appuis émis, normal contre dopamine abaissée, pour 1, 4, 16 et 64 appuis par récompense"></svg></div>
+      <div class="ctl">
+        <p><span class="tag ok">ÉTABLI</span>Chez le rat, on abaisse la dopamine de l'accumbens. Quand 1 appui suffit pour une récompense, rien ne change. À 4 appuis, un déficit apparaît. À 16, il grandit. À 64, il est le plus grand.</p>
+        <p class="cap">Tendance : ÉTABLIE par la source. Hauteurs des barres : SCHÉMATIQUES, forme d'après Aberman et Salamone 1999, valeurs non reportées.</p>
+        <div class="ecrins">
+          <div class="ecrin"><div class="n">1 · 4 · 16 · 64</div><div class="k">appuis demandés par récompense</div></div>
+          <div class="ecrin"><div class="n">1 appui : écart nul</div><div class="k">entre normal et dopamine abaissée ; l'écart grandit à 4, 16 et 64</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <span class="lab">B · la porte, modèle vivant</span>
+    <h2>Un gradient entre, une bascule sort</h2>
+    <div class="grid">
+      <div class="plot"><svg id="svB" viewBox="0 0 560 470" role="img" aria-label="Courbe sigmoïde de la sortie et population de 40 neurones à deux états"></svg></div>
+      <div class="ctl">
+        <p><span class="tag mod">MODÈLE</span>sortie = sig(β · (ε − θ_lect)). ε est l'entrée, le gradient. θ_lect est le seuil de lecture de la porte. β règle la raideur de la bascule.</p>
+        <label><span>ε, l'entrée (le gradient) <output id="oE">0,40</output></span><input id="rE" type="range" min="0" max="1" step="0.01" value="0.4"></label>
+        <label><span>β, la raideur <output id="oB">20</output></span><input id="rB" type="range" min="1" max="60" step="1" value="20"></label>
+        <div class="lect">
+          <span><span class="tag sim">SIMULÉ</span>lecture de la page</span>
+          <div>entrée ε</div><div class="bar in"><i id="bE"></i></div>
+          <div>neurones prêts (état haut)</div><div class="bar"><i id="bS"></i></div>
+          <div class="n" id="txt"></div>
+          <div id="txt2" style="color:#b9b5d6"></div>
+        </div>
+        <p class="cap">θ_lect = 0,50. Le comportement suit la PROPORTION de neurones prêts, pas la quantité de dopamine. Fais glisser ε autour de 0,50 : la population bascule presque d'un coup.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <span class="lab">Écrins · ce qui est mesuré</span>
+    <div class="ecrins">
+      <div class="ecrin"><div class="n">−61 à −94 mV</div><div class="k">état bas d'un neurone du striatum, chez le rat <br><span class="tag ok">ÉTABLI</span></div></div>
+      <div class="ecrin"><div class="n">−71 à −40 mV</div><div class="k">état haut du même neurone : 2 états, pas un continuum <br><span class="tag ok">ÉTABLI</span></div></div>
+      <div class="ecrin"><div class="n">99 %</div><div class="k">de la dopamine retirée chez le rat : réactions de plaisir normales. La dopamine sert le « vouloir », pas l'« aimer » <br><span class="tag ok">ÉTABLI</span></div></div>
+      <div class="ecrin"><div class="n">↓ appuis · ↑ croquettes</div><div class="k">moins de dopamine dans l'accumbens : moins d'appuis pour les granulés préférés, plus de croquettes gratuites mangées <br><span class="tag ok">ÉTABLI</span></div></div>
+    </div>
+  </section>
+
+  <p class="pierre">« Un système peut vouloir, préférer, savoir, et ne pas émettre. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">A : barres SCHÉMATIQUES ; la tendance (écart nul à 1 appui, croissant à 4, 16 et 64) est ÉTABLIE, les hauteurs ne sont pas des données. B : MODÈLE ; la courbe et la population de 40 neurones sont SIMULÉES par la page. Chaque neurone a son propre rang dans la population : à sortie 0,40, les 16 premiers sont en état haut. Les tensions affichées sur les neurones sont des repères d'état, pas des mesures. Écrins : ÉTABLIS, chez le rat.</p>
+  <p class="src">Sources : Aberman et Salamone 1999, Neuroscience · Wilson et Kawaguchi 1996, J Neurosci · Berridge et Robinson 1998, Brain Res Rev · Salamone et al. 1991, Psychopharmacology.</p>
+</div>
+
+<script>
+(function(){
+const ns='http://www.w3.org/2000/svg';
+const fmt=(x,d=2)=>x.toFixed(d).replace('.',',');
+function mk(sv){return (t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;};}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- A : barres schématiques ---------- */
+const svA=document.getElementById('svA'),a=mk(svA);
+const AX0=70,AX1=540,AY0=290,AY1=40;
+const rat=[1,4,16,64];
+const norm=[1,1,1,1], abais=[1,.8,.58,.36]; /* forme seulement */
+a('line',{x1:AX0,y1:AY0,x2:AX1,y2:AY0,stroke:'#5b5590'});
+a('line',{x1:AX0,y1:AY0,x2:AX0,y2:AY1-10,stroke:'#5b5590'});
+const tA=(x,y,s,o={})=>{const e=a('text',{x,y,fill:'#b9b5d6','font-size':12,'font-family':'Inter, sans-serif',...o});e.textContent=s;return e;};
+tA(AX0-8,AY1+4,'plus',{'text-anchor':'end'});tA(AX0-8,AY0,'moins',{'text-anchor':'end'});
+const yl=tA(18,(AY0+AY1)/2,'appuis émis',{'text-anchor':'middle',transform:`rotate(-90 18 ${(AY0+AY1)/2})`});
+const gw=(AX1-AX0)/4,bw=34;
+const bars=[];
+rat.forEach((r,i)=>{const cx=AX0+gw*(i+.5);
+  [[norm[i],'#8fa2ff',-bw/2-3],[abais[i],'#d8b25a',bw/2+3]].forEach(([v,c,dx],j)=>{
+    const h=v*(AY0-AY1);const b=a('rect',{x:cx+dx-bw/2,y:AY0,width:bw,height:0,fill:c,rx:3,opacity:j?1:.85});bars.push([b,h]);});
+  if(i>0){const top=AY0-norm[i]*(AY0-AY1),bot=AY0-abais[i]*(AY0-AY1),x=cx+bw/2+3+bw/2+8;
+    a('line',{x1:x,y1:top,x2:x,y2:bot,stroke:'#ff7a64','stroke-width':2});
+    a('line',{x1:x-4,y1:top,x2:x+4,y2:top,stroke:'#ff7a64','stroke-width':2});a('line',{x1:x-4,y1:bot,x2:x+4,y2:bot,stroke:'#ff7a64','stroke-width':2});}
+  else tA(cx,AY1-14,'écart nul',{'text-anchor':'middle',fill:'#ff7a64','font-weight':600});
+  tA(cx,AY0+20,String(r),{'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':14,fill:'#d8b25a'});});
+tA((AX0+AX1)/2,AY0+38,'appuis demandés par récompense',{'text-anchor':'middle'});
+a('rect',{x:AX0+10,y:AY0+50,width:12,height:12,fill:'#8fa2ff',rx:2});tA(AX0+28,AY0+60,'normal');
+a('rect',{x:AX0+100,y:AY0+50,width:12,height:12,fill:'#d8b25a',rx:2});tA(AX0+118,AY0+60,'dopamine abaissée');
+tA(AX0+10,AY0+82,'forme d\'après Aberman et Salamone 1999, valeurs non reportées',{'font-size':11,fill:'#8f88c9'});
+function growA(){bars.forEach(([b,h],k)=>{const go=()=>{b.setAttribute('y',AY0-h);b.setAttribute('height',h);};
+  if(reduce){go();return;}b.style.transition=`y .9s ease ${k*.08}s, height .9s ease ${k*.08}s`;requestAnimationFrame(()=>requestAnimationFrame(go));});}
+growA();
+
+/* ---------- B : la porte ---------- */
+const svB=document.getElementById('svB'),b=mk(svB);
+const BX0=60,BX1=540,BY0=200,BY1=30,TH=.5;
+const sig=z=>1/(1+Math.exp(-z));
+const XB=e=>BX0+e*(BX1-BX0),YB=v=>BY0-v*(BY0-BY1);
+const tB=(x,y,s,o={})=>{const e=b('text',{x,y,fill:'#b9b5d6','font-size':12,'font-family':'Inter, sans-serif',...o});e.textContent=s;return e;};
+b('line',{x1:BX0,y1:BY0,x2:BX1,y2:BY0,stroke:'#5b5590'});b('line',{x1:BX0,y1:BY0,x2:BX0,y2:BY1,stroke:'#5b5590'});
+[0,.5,1].forEach(v=>{tB(BX0-8,YB(v)+4,fmt(v,1),{'text-anchor':'end','font-family':'JetBrains Mono, monospace','font-size':11});
+  if(v)b('line',{x1:BX0,y1:YB(v),x2:BX1,y2:YB(v),stroke:'#2a2550','stroke-dasharray':'4 4'});});
+[0,.5,1].forEach(v=>tB(XB(v),BY0+18,fmt(v,1),{'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':11}));
+b('line',{x1:XB(TH),y1:BY0,x2:XB(TH),y2:BY1,stroke:'#d2553f','stroke-dasharray':'3 4'});
+tB(XB(TH)+6,BY1+12,'θ_lect',{fill:'#ff7a64','font-family':'JetBrains Mono, monospace'});
+tB(XB(.75),BY0+18,'ε, l\'entrée',{'text-anchor':'middle'});tB(BX0+6,BY1+12,'sortie',{fill:'#d8b25a'});
+b('line',{x1:XB(0),y1:YB(0),x2:XB(1),y2:YB(1),stroke:'#8fa2ff','stroke-dasharray':'6 6',opacity:.6});
+tB(XB(.86),YB(.86)+22,'gradient',{fill:'#8fa2ff','text-anchor':'middle','font-size':11});
+const curve=b('path',{fill:'none',stroke:'#d8b25a','stroke-width':3.5,'stroke-linecap':'round'});
+const vline=b('line',{stroke:'#d8b25a','stroke-width':1,opacity:.5});
+const dot=b('circle',{r:8,fill:'#d8b25a',stroke:'#14122b','stroke-width':2});
+
+/* population de 40 neurones */
+const PY=262,cols=10,rows=4,cw=(BX1-BX0)/cols,rh=46;
+tB(BX0,PY-14,'40 neurones à deux états',{fill:'#e8e6f6','font-weight':600});
+const leg=tB(BX1,PY-14,'',{'text-anchor':'end','font-size':11});
+leg.innerHTML='<tspan fill="#6c64b0">● bas</tspan>  <tspan fill="#d8b25a">● haut</tspan>';
+const rank=[...Array(40).keys()];let s=7;for(let i=39;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[rank[i],rank[j]]=[rank[j],rank[i]];}
+const neur=[];
+for(let k=0;k<40;k++){const c=k%cols,r=Math.floor(k/cols),cx=BX0+cw*(c+.5),cy=PY+18+r*rh;
+  const g=b('g',{});const halo=b('circle',{cx,cy,r:15,fill:'#d8b25a',opacity:0},g);
+  const body=b('circle',{cx,cy,r:10,fill:'#3a3470',stroke:'#6c64b0','stroke-width':1.5},g);
+  body.style.transition=halo.style.transition='fill .3s, opacity .3s, stroke .3s';
+  neur.push({body,halo,rk:rank[k],cx,cy,ph:Math.random()*6.28});}
+tB(BX0,PY+18+rows*rh+4,'bas ≈ −61 à −94 mV · haut ≈ −71 à −40 mV (repères, rat)',{'font-size':10,fill:'#8f88c9'});
+
+const rE=document.getElementById('rE'),rB=document.getElementById('rB');
+function upd(){const e=+rE.value,be=+rB.value;let d='';
+  for(let x=0;x<=1.0001;x+=.005)d+=(x?'L':'M')+XB(x).toFixed(1)+' '+YB(sig(be*(x-TH))).toFixed(1);
+  curve.setAttribute('d',d);const out=sig(be*(e-TH));
+  dot.setAttribute('cx',XB(e));dot.setAttribute('cy',YB(out));
+  vline.setAttribute('x1',XB(e));vline.setAttribute('x2',XB(e));vline.setAttribute('y1',BY0);vline.setAttribute('y2',YB(out));
+  const nUp=Math.round(40*out);
+  neur.forEach(n=>{const up=n.rk<nUp;n.up=up;n.body.setAttribute('fill',up?'#d8b25a':'#3a3470');n.body.setAttribute('stroke',up?'#f3e2b0':'#6c64b0');n.halo.setAttribute('opacity',up?.18:0);});
+  document.getElementById('oE').textContent=fmt(e);document.getElementById('oB').textContent=be;
+  document.getElementById('bE').style.width=(e*100)+'%';document.getElementById('bS').style.width=(nUp/40*100)+'%';
+  document.getElementById('txt').textContent=`${nUp} sur 40 prêts · sortie = ${fmt(out)}`;
+  document.getElementById('txt2').textContent=`ε = ${fmt(e)} entre ; la porte lit ${fmt(e-TH)} par rapport à θ_lect.`.replace('-','−');}
+rE.oninput=upd;rB.oninput=upd;upd();
+
+/* petite vie : les neurones frémissent dans leur état */
+if(!reduce){const t0=performance.now();(function tick(t){const s=(t-t0)/1000;
+  neur.forEach(n=>{const r=(n.up?10.5:9.5)+.8*Math.sin(s*(n.up?4:1.6)+n.ph);n.body.setAttribute('r',r.toFixed(2));});
+  requestAnimationFrame(tick);})(t0);}
+})();
+</script>
+
+</body></html>

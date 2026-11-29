@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Qui a perdu le tempo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#120f29;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9;--ok:#2f9e74;--deb:#c9822b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.scen button{font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+.scen button[aria-pressed="true"]{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.plot{background:var(--nuit);border-radius:14px;padding:10px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.story{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.story h2{font-family:"Cormorant Garamond",serif;font-size:1.4rem;margin:0}
+.story .g{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--orT)}
+.tag{display:inline-block;font:700 .7rem Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;color:#fff;margin-right:6px}
+.tag.ok{background:var(--ok)}.tag.deb{background:var(--deb)}
+.ecrins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.ecrin .k{font-size:.78rem;color:#b9b5d6}
+.src{color:var(--mute);font-size:.8rem}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 8 · L'Équation du soi · le tempo perdu · 23/10/2026</span>
+  <h1>Qui a perdu le tempo</h1>
+  <p>Six façons de sortir de son rythme, de la plus courte à la plus profonde. En pointillé, le cycle tenu ; en couleur, le cycle qui a lâché. Les courbes donnent la forme ; les chiffres, dans les écrins, sont mesurés.</p>
+
+  <div class="scen" role="group" aria-label="Les scènes">
+    <button data-s="0" aria-pressed="true">😴 Une nuit blanche</button>
+    <button data-s="1" aria-pressed="false">✈️ L'horloge à contretemps</button>
+    <button data-s="2" aria-pressed="false">📉 La pente qui s'aplatit</button>
+    <button data-s="3" aria-pressed="false">🌧️ La dépression</button>
+    <button data-s="4" aria-pressed="false">🌀 La psychose</button>
+    <button data-s="5" aria-pressed="false">🌑 L'insomnie fatale familiale</button>
+  </div>
+
+  <div class="grid">
+    <div class="plot"><svg id="sv" viewBox="0 0 620 420" role="img" aria-label="Rythmes de 24 heures, tenus et perdus"></svg></div>
+    <div class="panel">
+      <div class="story" id="story"></div>
+      <div class="ecrins" id="ecrins"></div>
+      <p class="src" id="src"></p>
+    </div>
+  </div>
+
+  <p class="pierre">« La folie, c'est un tempo qui a lâché. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">Courbes : formes ILLUSTRATIVES, en place dans la plage (de 0 à 1) sur 24 heures ; elles ne sont pas des données. Chiffres des écrins : mesurés, avec leur source et leur statut (ÉTABLI ou DÉBATTU). Les affections sont nommées quand les mesures sont sourcées ; aucune personne, aucun cas individuel.</p>
+</div>
+
+<script>
+(function(){
+const dist=(t,c)=>{let d=Math.abs(t-c)%24;return Math.min(d,24-d);};
+const CORT=t=>.42+.36*Math.cos(2*Math.PI*(t-8)/24);
+const MEL=t=>.12+.7*Math.exp(-1*dist(t,3)**2/(2*2.6**2));
+const S=[
+ {t:'Une nuit blanche',g:'Le tempo vacille, pour un jour.',tag:'ok',p:'Une seule nuit sans sommeil, et le cortisol du lendemain soir ne redescend plus comme il faut. Sa phase de repos arrive plus tard. Le seuil de la douleur bouge avec lui.',
+  curves:[{n:'cortisol',c:'#ff9b6b',ref:CORT,alt:t=>CORT(t)*(t>=15?1.45:1)}],
+  ec:[['+45 %','cortisol le lendemain soir'],['≥ 1 h','retard de sa phase de repos'],['43,89 → 42,47 °C','seuil de douleur à la chaleur'],['n = 25','pour le seuil de douleur']],
+  src:'Leproult et al. 1997, Sleep 20:865-870 · Krause et al. 2019, J Neurosci 39:2291-2300.'},
+ {t:'L’horloge à contretemps',g:'Le dedans bat encore, mais plus avec le dehors.',tag:'ok',p:'Des journées de 28 heures imposées en laboratoire : le rythme du cortisol s’inverse, et le bain entier se désaccorde. Après un vol, l’horloge se recale lentement ; en travail de nuit fixe, presque personne ne se recale vraiment.',
+  curves:[{n:'cortisol',c:'#ff9b6b',ref:CORT,alt:t=>CORT(t+12)}],
+  ec:[['inversé','rythme du cortisol (n = 10)'],['−17 %','leptine'],['+6 %','glucose, malgré une insuline à +22 %'],['92 / 57 min','recalage par jour, vers l’ouest / vers l’est'],['< 3 %','se recalent en nuit fixe']],
+  src:'Scheer et al. 2009, PNAS 106:4453-4458 · Eastman et Burgess 2009, Sleep Med Clin · Folkard 2008, Chronobiol Int.'},
+ {t:'La pente qui s’aplatit',g:'Le cortisol ne redescend plus le soir.',tag:'deb',p:'Normalement, le cortisol plonge du matin au soir. Quand sa pente s’aplatit, le soir reste haut. Le lien avec la santé est établi sur des dizaines de milliers de personnes ; ce qui en est la cause reste débattu.',
+  curves:[{n:'cortisol',c:'#ff9b6b',ref:CORT,alt:t=>.42+.15*Math.cos(2*Math.PI*(t-8)/24)+.05}],
+  ec:[['80 études','36 823 personnes'],['r = 0,147','lien pente plate et santé'],['r = 0,288','pente plate et inflammation'],['× 1,87','décès cardiovasculaire par écart-type de pente (n = 4 047)']],
+  src:'Adam et al. 2017, Psychoneuroendocrinology · Kumari et al. 2011, J Clin Endocrinol Metab.'},
+ {t:'La dépression',g:'Plusieurs billes liées à l’humeur sortent de leur cycle pendant des semaines.',tag:'deb',p:'Dans la dépression, le cortisol est plus haut en moyenne : c’est établi. Que les rythmes perdent leur amplitude et que la mélatonine arrive en retard, c’est mesuré sur de petits groupes et débattu. Quand l’humeur revient, l’amplitude remonte.',
+  curves:[{n:'cortisol',c:'#ff9b6b',ref:CORT,alt:t=>.52+.24*Math.cos(2*Math.PI*(t-8)/24)},{n:'mélatonine',c:'#8fa2ff',ref:MEL,alt:t=>.12+.5*Math.exp(-1*dist(t,4.5)**2/(2*2.8**2))}],
+  ec:[['d = 0,33','cortisol plus haut (études de bonne méthode ; 0,60 sans tri)'],['amplitude ↓','des rythmes, qui remonte au retour (DÉBATTU)'],['retard','de la mélatonine (DÉBATTU)']],
+  src:'Stetler et Miller 2011, Psychosom Med · Souêtre et al. 1989, Psychiatry Res · Emens et al. 2009, Psychiatry Res.'},
+ {t:'La psychose (schizophrénie)',g:'Une bille déborde, et le monde se met à envoyer des signes.',tag:'ok',p:'Dans la schizophrénie, la perception se détache du réel. Dans le striatum, la capacité à fabriquer de la dopamine est plus haute : c’est l’un des résultats les plus répliqués. Le modèle qui l’explique (le seuil du « ça compte » qui baisse) reste débattu. Les rythmes de 24 heures sont perturbés, et chez la moitié, la mélatonine se décale ou ne suit plus 24 heures.',
+  curves:[{n:'mélatonine',c:'#8fa2ff',ref:MEL,alt:t=>.12+.45*Math.exp(-1*dist(t,8)**2/(2*3.4**2))}],dopa:true,
+  ec:[['d = 0,79','synthèse de dopamine dans le striatum (44 études, 618 contre 606)'],['d = 0,26','récepteurs D2/3'],['20 sur 20','rythmes de 24 h perturbés (contre 21 témoins)'],['la moitié','mélatonine décalée ou hors cycle de 24 h']],
+  src:'Howes et al. 2012, Arch Gen Psychiatry · Kapur 2003, Am J Psychiatry (modèle, DÉBATTU) · Wulff et al. 2012, Br J Psychiatry.'},
+ {t:'L’insomnie fatale familiale',g:'Le thalamus tombe, et le tempo s’efface.',tag:'ok',p:'Une maladie à prions, héréditaire. Une seule mutation détruit le thalamus. Les fuseaux du sommeil disparaissent, puis le sommeil profond. La mélatonine glisse vers le jour, puis s’éteint. Le cortisol monte, la tension ne baisse plus la nuit. Le tempo ne vacille pas : il s’efface. Que le manque de sommeil tue à lui seul reste DÉBATTU.',
+  curves:[{n:'cortisol',c:'#ff9b6b',ref:CORT,alt:t=>.66+.06*Math.cos(2*Math.PI*(t-8)/24)},{n:'mélatonine',c:'#8fa2ff',ref:MEL,alt:t=>.1+.16*Math.exp(-1*dist(t,13)**2/(2*4**2))}],
+  ec:[['D178N + Met129','une mutation, transmission dominante'],['≈ 90 %','neurones perdus dans des noyaux du thalamus (2 cerveaux)'],['13,2 mois','durée moyenne (131 malades)'],['70 familles','connues dans le monde']],
+  src:'Lugaresi et al. 1986, N Engl J Med 315:997-1003 · Goldfarb et al. 1992, Science 258:806-808 · Macchi et al. 1997, Brain Res · Montagna et al. 2003, Lancet Neurol 2:167-176 · Zhang et al. 2022, J Neurol Neurosurg Psychiatry · Cracco et al. 2018, Handb Clin Neurol.'}];
+const ns='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+const X0=60,X1=600,Y0=360,Y1=40,X=t=>X0+t/24*(X1-X0),Y=v=>Y0-v*(Y0-Y1);
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;}
+function path(f){let d='';for(let t=0;t<=24.01;t+=.25)d+=(t?'L':'M')+X(t).toFixed(1)+' '+Y(Math.max(0,Math.min(1.08,f(t)))).toFixed(1);return d;}
+let anim=null;
+function draw(s){sv.replaceChildren();
+ el('rect',{x:X(21),y:Y1,width:X(24)-X(21),height:Y0-Y1,fill:'#2b2560',opacity:.5});el('rect',{x:X0,y:Y1,width:X(6)-X0,height:Y0-Y1,fill:'#2b2560',opacity:.5});
+ for(const v of[0,.5,1]){el('line',{x1:X0,y1:Y(v),x2:X1,y2:Y(v),stroke:v===1||v===0?'#d2553f':'#2a2550','stroke-dasharray':v===.5?'':'4 4'});}
+ const lb=(x,y,t,o={})=>{const e=el('text',{x,y,fill:'#b9b5d6','font-size':12,'font-family':'Inter, sans-serif',...o});e.textContent=t;};
+ [0,6,12,18,24].forEach(h=>lb(X(h),Y0+20,String(h).padStart(2,'0')+' h',{'text-anchor':'middle'}));
+ lb(X0-8,Y(1)+4,'haut',{'text-anchor':'end'});lb(X0-8,Y(0)+4,'bas',{'text-anchor':'end'});lb(X(1.2),Y1+16,'nuit',{fill:'#8f88c9'});
+ s.curves.forEach(c=>{el('path',{d:path(c.ref),fill:'none',stroke:c.c,'stroke-width':2,'stroke-dasharray':'6 6',opacity:.55});
+  const p=el('path',{d:path(c.alt),fill:'none',stroke:c.c,'stroke-width':4,'stroke-linecap':'round'});
+  const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.4s ease';p.style.strokeDashoffset=0;
+  lb(X(24)-4,Y(c.alt(23.5))-10,c.n,{fill:c.c,'text-anchor':'end','font-weight':600});});
+ if(s.dopa){const yb=Y(.78);el('rect',{x:X(13),y:Y(.7),width:X(23)-X(13),height:Y(.3)-Y(.7),fill:'#ffd36b',opacity:.12,stroke:'#ffd36b','stroke-dasharray':'3 4'});
+  lb(X(13)+6,Y(.7)+16,'plage de la dopamine',{fill:'#ffd36b'});const b=el('circle',{cx:X(18),cy:Y(.86),r:10,fill:'#ffd36b'});el('circle',{cx:X(18),cy:Y(.86),r:15,fill:'none',stroke:'#ff7a64','stroke-width':3});
+  lb(X(18)+20,Y(.86)+4,'déborde',{fill:'#ff7a64','font-weight':600});}
+ lb(X1,Y0+40,'pointillé : le cycle tenu · couleur : le cycle qui a lâché',{'text-anchor':'end',fill:'#8f88c9'});}
+function set(i){const s=S[i];document.querySelectorAll('.scen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===i));
+ document.getElementById('story').innerHTML=`<span class="lab">Scène ${i+1} sur ${S.length}</span><h2>${s.t}</h2><p class="g">${s.g}</p><p><span class="tag ${s.tag}">${s.tag==='ok'?'ÉTABLI':'EN PARTIE DÉBATTU'}</span>${s.p}</p>`;
+ document.getElementById('ecrins').innerHTML=s.ec.map(e=>`<div class="ecrin"><div class="n">${e[0]}</div><div class="k">${e[1]}</div></div>`).join('');
+ document.getElementById('src').textContent='Sources : '+s.src;draw(s);}
+document.querySelectorAll('.scen button').forEach(b=>b.onclick=()=>set(+b.dataset.s));
+set(0);
+})();
+</script>
+
+</body></html>

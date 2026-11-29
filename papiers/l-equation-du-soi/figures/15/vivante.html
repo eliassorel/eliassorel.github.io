@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le groupe au niveau</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#120f29;--nuit2:#1e1a3d;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.scen{display:flex;flex-wrap:wrap;gap:8px}
+.scen button{font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+.scen button[aria-pressed="true"]{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.bloc{background:radial-gradient(circle at 50% 40%,var(--nuit2),var(--nuit));border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;gap:16px;transition:box-shadow .3s;min-width:0}
+.bloc{position:relative}
+.bloc.cale{background:radial-gradient(circle at 50% 40%,#2fbf62,#0f5a2c);box-shadow:0 0 0 5px #3ddc84,0 0 48px rgba(61,220,132,.85)}
+.badge{position:absolute;right:14px;top:-14px;background:#3ddc84;color:#06240f;font:700 .85rem Inter,sans-serif;letter-spacing:.08em;padding:6px 12px;border-radius:999px;opacity:0;transform:scale(.8);transition:opacity .15s,transform .15s}
+.bloc.cale .badge{opacity:1;transform:scale(1)}
+.f{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center}
+.f .nm{color:#e8e6f6;font-size:.88rem;min-width:0}
+.f .nm small{display:block;color:#9d98c4;font-size:.72rem}
+.tube{position:relative;height:34px;border-radius:999px;background:linear-gradient(180deg,rgba(214,240,120,.85),rgba(150,190,40,.85));box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 -6px 10px rgba(60,80,10,.45);overflow:hidden}
+.tube .trait{position:absolute;top:0;bottom:0;width:2px;background:rgba(20,30,10,.75)}
+.tube .bulle{position:absolute;top:18%;bottom:18%;width:16%;border-radius:999px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.55) 45%,rgba(240,255,200,.25));box-shadow:0 0 6px rgba(255,255,255,.6)}
+.f.in .tube{box-shadow:inset 0 0 0 3px #3ddc84,0 0 14px rgba(61,220,132,.8)}
+.f .tube{transition:filter .08s}
+.f.beat .tube{filter:brightness(1.55) saturate(1.3);box-shadow:inset 0 0 0 3px #fff,0 0 22px rgba(255,255,255,.9)}
+.f.beat .nm{color:#fff;text-shadow:0 0 10px rgba(255,255,255,.9)}
+.f .nm .pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3a3566;margin-right:6px;vertical-align:middle}
+.f.beat .nm .pulse{background:#fff;box-shadow:0 0 10px #fff}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:.88rem}
+.row input{width:100%;accent-color:var(--vio)}
+.row .v{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--mute);text-align:right}
+.ecrins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .k{font-size:.68rem;color:#b9b5d6;letter-spacing:.06em;text-transform:uppercase}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.story{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.story .g{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--orT)}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 7 · L'Équation du soi · le nous · 23/10/2026</span>
+  <h1>Le groupe au niveau</h1>
+  <p>Chaque fiole est une personne : sa plage, sa bulle, son propre rythme. Le facteur commun penche le bloc pour tout le monde à la fois. Les cousines, entre personnes, calent les rythmes. Quand toutes les bulles passent ensemble entre les traits, le bloc passe au vert : le groupe se reconnaît.</p>
+
+  <div class="scen" role="group" aria-label="Les scènes">
+    <button data-s="guitare" aria-pressed="true">🎸 Les trois guitares</button>
+    <button data-s="sax" aria-pressed="false">🎷 Le saxophone</button>
+    <button data-s="camo" aria-pressed="false">🍵 La camomille</button>
+    <button data-s="manif" aria-pressed="false">📣 L'effet de groupe</button>
+  </div>
+
+  <div class="grid">
+    <div class="bloc" id="bloc" aria-label="Quatre fioles, une par personne"></div>
+    <div class="panel">
+      <div class="story" id="story"></div>
+      <div class="box">
+        <span class="lab">Les réglages</span>
+        <label class="row"><span>🎛️ Le facteur commun (l'activité, la soirée, la manif)<input id="tilt" type="range" min="-1" max="1" step=".01" value="0"></span><span class="v" id="vT">0,00</span></label>
+        <label class="row"><span>🔗 Les cousines entre personnes (K : le liant)<input id="K" type="range" min="0" max="2" step=".05" value="1.2"></span><span class="v" id="vK">1,20</span></label>
+      </div>
+      <div class="ecrins">
+        <div class="ecrin"><div class="k">Tempo commun r</div><div class="n" id="oR">0,00</div></div>
+        <div class="ecrin"><div class="k">Temps calé</div><div class="n" id="oC">0 %</div></div>
+        <div class="ecrin"><div class="k">Dans l'axe</div><div class="n" id="oN">0 / 4</div></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="pierre">« Le groupe a des bains différents et un tempo commun. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">Le clignotement blanc, c'est le battement de chaque personne : quand des fioles clignotent en même temps, leurs tempos sont calés ; celle qui clignote à contretemps n'est plus dans le tempo du groupe. MODÈLE, pas une mesure. Chaque bulle : x = décalage propre + sensibilité × facteur commun + oscillation à son propre rythme ; les rythmes se calent par couplage de Kuramoto (r de 0 à 1 ; au-delà d'un K critique, ils battent ensemble). Le bloc passe au vert quand les 4 bulles sont dans l'axe du milieu au même instant (il reste vert une demi-seconde pour qu'on le voie). Les scènes reprennent l'atelier : les trois amis guitaristes, celui qui passe au saxophone, les pères à la camomille et le parrain, l'effet de groupe dans une manifestation.</p>
+</div>
+
+<script>
+(function(){
+const P0=[{n:'Personne 1'},{n:'Personne 2'},{n:'Personne 3'},{n:'Personne 4'}];
+const SC={
+ guitare:{t:'Les trois guitares (et un quatrième ami)',g:'Le même facteur pousse tout le monde au même endroit.',p:'Quatre bains différents, quatre rythmes différents. Mais la guitare les penche de la même façon, et le liant cale leurs tempos : les bulles passent ensemble dans l’axe. Personne n’a décidé de se ressembler.',off:[0,0,0,0],gain:[1,1,1,1],om:[1.0,1.15,.9,1.05],kw:[1,1,1,1],K:1.2,tilt:0,sub:['bain A','bain B','bain C','bain D']},
+ sax:{t:'Le saxophone',g:'Il n’a rien changé aux autres. C’est sa fiole qui a tourné.',p:'La personne 4 s’est mise au saxophone : le même geste ne la pousse plus au même endroit. Les trois autres se calent, sa bulle reste à côté. Il le sentira sans le dire, et personne ne l’a voulu.',off:[0,0,0,.42],gain:[1,1,1,.3],om:[1.0,1.15,.9,1.4],kw:[1,1,1,.08],K:1.2,tilt:0,sub:['guitare','guitare','guitare','saxophone']},
+ camo:{t:'La camomille et le whisky coca',g:'Cette fois, ce sont les autres qui ont changé de facteur.',p:'Les pères sont passés à la camomille : l’enfant penche leurs bulles d’un autre côté. Le parrain n’a pas bougé, et il n’est plus dans l’axe. On le fait participer, l’amitié tient ; c’est la synchronisation qui a glissé.',off:[-.38,-.38,-.38,0],gain:[1,1,1,1],om:[1.0,1.05,.95,1.3],kw:[1,1,1,.08],K:1.0,tilt:0,sub:['père','père','père','le parrain']},
+ manif:{t:'L’effet de groupe',g:'Un facteur extérieur penche tout le monde d’un coup.',p:'La manifestation pousse les quatre fioles dans le même sens, jusque près du bord. Le point du groupe se déplace, mais il ne tire personne : c’est le même facteur qui pousse chacun, et les cousines amplifient. Monte le facteur commun : le groupe part ensemble.',off:[0,0,0,0],gain:[1.1,.9,1.2,1],om:[1.0,1.15,.9,1.05],kw:[1,1,1,1],K:1.6,tilt:.75,sub:['calme','calme','calme','calme']}};
+let cur=SC.guitare,th=[0,1.6,3.1,4.6],t=0,inT=0,tot=0;
+const bloc=document.getElementById('bloc'),rows=[];let hold=0;const flash=[0,0,0,0],prevS=[0,0,0,0];
+const bdg=document.createElement('span');bdg.className='badge';bdg.textContent='✓ CALÉS ENSEMBLE';bloc.appendChild(bdg);
+P0.forEach((p,i)=>{const r=document.createElement('div');r.className='f';r.innerHTML=`<span class="nm"><i class="pulse"></i>${p.n}<small></small></span><div class="tube"><i class="trait" style="left:42%"></i><i class="trait" style="left:58%"></i><i class="bulle"></i></div>`;bloc.appendChild(r);rows.push(r);});
+const tilt=document.getElementById('tilt'),K=document.getElementById('K');
+function fmt(x){return x.toFixed(2).replace('.',',');}
+function setScene(k){cur=SC[k];document.querySelectorAll('.scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));
+ tilt.value=cur.tilt;K.value=cur.K;inT=0;tot=0;
+ rows.forEach((r,i)=>r.querySelector('small').textContent=cur.sub[i]);
+ document.getElementById('story').innerHTML=`<span class="lab">La scène</span><h2 style="font-family:'Cormorant Garamond',serif;margin:0;font-size:1.35rem">${cur.t}</h2><p class="g">${cur.g}</p><p>${cur.p}</p>`;}
+document.querySelectorAll('.scen button').forEach(b=>b.onclick=()=>setScene(b.dataset.s));
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+ const k=+K.value,f=+tilt.value;document.getElementById('vT').textContent=fmt(f);document.getElementById('vK').textContent=fmt(k);
+ // Kuramoto
+ const n=4,d=th.map((a,i)=>{let s=0;for(let j=0;j<n;j++)s+=Math.sin(th[j]-a);return cur.om[i]*2.2+k*cur.kw[i]*s/n*2.2;});
+ th=th.map((a,i)=>a+d[i]*dt);
+ let cx=0,cy=0;th.forEach(a=>{cx+=Math.cos(a);cy+=Math.sin(a);});const r=Math.hypot(cx,cy)/n;
+ let nin=0;
+ th.forEach((a,i)=>{const s=Math.sin(a);if(prevS[i]<0&&s>=0)flash[i]=.35;else flash[i]=Math.max(0,flash[i]-dt);prevS[i]=s;rows[i].classList.toggle('beat',flash[i]>0);});
+ rows.forEach((row,i)=>{const x=cur.off[i]+cur.gain[i]*f*.55+.22*Math.sin(th[i]);const xc=Math.max(-.92,Math.min(.92,x));
+  row.querySelector('.bulle').style.left=(50+xc*42-8)+'%';const inside=Math.abs(x)<.12;row.classList.toggle('in',inside);if(inside)nin++;});
+ const cale=nin===4;if(cale)hold=.6;else hold=Math.max(0,hold-dt);bloc.classList.toggle('cale',hold>0);tot+=dt;if(cale)inT+=dt;
+ document.getElementById('oR').textContent=fmt(r);document.getElementById('oC').textContent=Math.round(100*inT/Math.max(tot,.001))+' %';document.getElementById('oN').textContent=nin+' / 4';
+ requestAnimationFrame(frame);}
+setScene('guitare');requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

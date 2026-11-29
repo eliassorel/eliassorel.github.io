@@ -1,0 +1,301 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Les courbes en U</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout : une colonne ; le graphe vivant en tête, les commandes juste dessous, puis la liste des dix courbes et la lecture. Monde unique : la nuit du corpus, l'or pour le point du soi. */
+:root{
+  color-scheme:light;
+  --page:#f6f3ec; --ink:#1f2330; --inkmute:#5d6170; --orT:#8a6a1c;
+  --bg:#0c0b1d; --panel:#14122b; --card:#1a1736; --line:#2e2a57;
+  --fg:#e8e6f6; --mute:#a7a3c9; --or:#e2bd5a; --or-glow:rgba(226,189,90,.35);
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 var(--body);padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:2.3rem;line-height:1.05;color:var(--ink)}
+.stage,.mol,.cell,.note{color:var(--fg)}
+h2{font-size:1.45rem}
+p{margin:0}
+.lab{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--inkmute)}
+.note .lab{color:var(--mute)}
+.lede{color:var(--inkmute);max-width:68ch}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;max-width:100%}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button,select{font:500 .9rem var(--body);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--or)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.speed{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:.85rem}
+input[type=range]{accent-color:var(--or)}
+.readout{display:flex;flex-wrap:wrap;gap:16px;margin-left:auto;font-family:var(--mono);font-size:.8rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.readout b{color:var(--or);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.readout{margin-left:0}}
+.mol{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:baseline;min-width:0}
+.dot{width:11px;height:11px;border-radius:50%;align-self:center}
+.name{font-weight:600}
+.state{font-family:var(--mono);font-size:.75rem;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.why{grid-column:2 / 4;color:var(--mute);font-size:.85rem}
+.reg{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;color:var(--mute)}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--or);border-radius:0 12px 12px 0;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.note code{font-family:var(--mono);font-size:.85rem;color:var(--or)}
+.hors{color:#ff8c42}
+.facs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:720px){.facs{grid-template-columns:1fr}}
+.fac{display:flex;flex-direction:column;gap:2px;font-size:.82rem;color:var(--mute);min-width:0}
+.fac span{display:flex;justify-content:space-between;gap:6px}
+.fac b{color:var(--fg);font-weight:500}
+.fac output{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--or)}
+.fac input{width:100%}
+.multi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:860px){.multi{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cell{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.cell canvas{aspect-ratio:4/3}
+.cell .t{font-size:.82rem;font-weight:600}
+.cell .u{font-family:var(--mono);font-size:.7rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-direction:column;gap:4px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.legend b{color:var(--fg);font-weight:600;margin-right:6px;font-family:var(--mono);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span class="lab">Figure 1 · L'Équation du soi · v10 · 23/10/2026 · 25 calques</span>
+    <h1>Les courbes en U</h1>
+    <p class="lede">Un adulte, une prise de sang dans la plage de référence. Chaque molécule a d'abord son propre U, légendé dans sa vraie unité de dosage, avec sa plage de référence au fond : 25 calques, chacun avec sa source. Sa bille y suit son cycle de la journée, sans rien attendre ni rien vouloir. Le socle, femme ou homme, dessine les U. Ensuite seulement, on calque tous les U : le soi se lit dans la place moyenne des billes et dans l'écart établi entre elles. Il ne tire sur aucune. Le magnésium, lui, tient les parois : quand il baisse, toutes les billes s'agitent plus.</p>
+  </header>
+
+  <div class="stage">
+    <canvas id="cv" width="960" height="600" aria-label="25 U superposés, une bille libre dans chacun, et un point d'or déterminé par l'écart entre toutes les billes."></canvas>
+    <div class="ctrl">
+      <button id="play" type="button">⏸ Pause</button>
+      <button id="socle" type="button">♀ Socle : femme</button>
+      <button id="norm" type="button">🩸 Dans la plage</button><button id="ex" type="button">🎲 Une journée au hasard</button>
+      <button id="lines" type="button">〰️ Montrer les écarts</button>
+      <label class="speed" for="vit">Vitesse <input id="vit" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+      <div class="readout">
+        <span>heure <b id="ro-e">8 h</b></span>
+        <span>place S <b id="ro-s">0,00</b></span>
+        <span>écart établi Δ <b id="ro-a">0,00</b></span>
+        <span>au plus près du bord <b id="ro-d">·</b></span>
+        <span>paroi (Mg) <b id="ro-mg">tenue</b></span>
+        <span>perso <b id="ro-h">normal</b></span>
+      </div>
+    </div>
+    <div class="legend" aria-label="Légende">
+      <span><b>↔ de côté</b> la quantité, dans la vraie unité de chaque molécule : la plage de référence occupe le fond du U ; à gauche en dessous, à droite au-dessus</span>
+      <span><b>♀ ♂ le socle</b> le sexe présent dessine les U : changer de socle change la plage, et la bille se lit autrement</span>
+      <span><b>↕ en hauteur</b> l'intensité : à quel point la molécule est en mouvement en ce moment, par rapport à sa journée ; en bas discrète, en haut très en jeu</span>
+      <span><b>▬ la paroi</b> le seuil de lecture : sous la paroi, la molécule ne se fait pas sentir</span>
+      <span style="color:#ff8c42"><b>┅ le bord</b> le seuil de brisure : passer par-dessus, c'est la brisure ; puis l'accord se rejoue</span>
+      <span style="color:var(--or)"><b>◯ l'anneau d'or</b> le soi : une résultante, lue dans la place S et l'écart établi Δ (différence moyenne de Gini, paire par paire, sans centre) ; il n'a pas de valeur propre et ne tire sur aucune bille</span>
+      <span><b>· au plus près du bord</b> d_min : la bille la plus proche de son rebord ; c'est là que le débordement se lit</span>
+    </div>
+    <div class="facs" id="facs" aria-label="Les réglages du perso, molécule par molécule"></div>
+  </div>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>Un par un : chaque U dans sa propre unité</h2>
+    <div class="multi" id="multi"></div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>Les 25, leurs chiffres, et leur source</h2>
+    <div class="grid" id="list"></div>
+
+  </section>
+
+  <section class="note">
+    <h2>Les chiffres, et leurs limites</h2>
+    <p>Chaque U est posé sur une plage de référence d'adulte, dosée dans le sang, avec sa source. Une plage dépend du laboratoire et de la méthode. La plage occupe le fond ; le bord est à une largeur entière de chaque côté. Chaque bille suit un cycle de 24 heures (une journée du modèle dure une minute), plus une petite agitation. Les cycles et les synergies sont illustratifs ; les plages sont sourcées.</p>
+    <p><b>Le socle dessine le U.</b> Testostérone, œstradiol, progestérone, prolactine, DHEA-S, leptine et cuivre changent de plage entre femme et homme. Le cycle menstruel n'est pas dessiné : la plage de la progestérone couvre ici tout le cycle.</p>
+    <p><b>Le magnésium règle les parois.</b> Il n'est pas un calque comme les autres : il tient le seuil de beaucoup de billes à la fois. Ici, quand sa bille passe sous sa plage, l'agitation de toutes les autres grandit (illustratif ; l'effet mesuré est une baisse du seuil d'excitabilité de 2 à 5 mV in vitro, et du seuil de douleur de 35,8 % chez le rat).</p>
+    <p><b>Limite à garder en tête :</b> le sang n'est pas le cerveau. La dopamine et la sérotonine du sang sont celles du corps : ce sont des calques du corps. Les stéroïdes passent la barrière du cerveau ; l'insuline et la leptine y entrent par un transport réglé. Ocytocine et GABA : des chiffres de recherche, qui dépendent de la méthode.</p>
+    <p><b>Le soi</b> se lit : la place S est la moyenne des positions des billes dans leurs plages ; l'écart établi Δ est la différence moyenne de Gini, paire par paire, sans passer par S. Au plus près du bord, d_min, dit quelle bille risque de déborder.</p>
+    <p class="lab" style="text-transform:none;letter-spacing:.02em">Sources des plages : Mayo Clinic Laboratories (noradrénaline couché 70 à 750 pg/mL ; dopamine &lt; 30 ; adrénaline couché &lt; 111 ; sérotonine du sang total ≤ 330 ng/mL ; glutamate 13 à 148 µmol/L ; prolactine H 4,0 à 15,2, F 4,8 à 23,3 ng/mL ; œstradiol H 10 à 40, F 15 à 350 pg/mL ; progestérone H &lt; 0,20, F jusqu'à 24 ng/mL ; DHEA-S 18-30 ans H 105 à 728, F 83 à 377 µg/dL ; T4 libre 0,9 à 1,7 ng/dL ; insuline à jeun 2,6 à 24,9 µUI/mL ; leptine H 0,7 à 5,3, F 3,3 à 18,3 ng/mL ; ghréline totale 520 à 700 pg/mL ; histamine 0 à 1,0 ng/mL ; mélatonine &lt; 20 à 200 pg/mL) ; ARUP (vasopressine 0 à 6,9 pg/mL) ; National University Hospital, Singapour (cortisol de 8 h, 102 à 535 nmol/L) ; Children's Minnesota (testostérone H 240 à 871, F &lt; 4,33 à 50 ng/dL) ; de Bie et al. 2022 (GABA, 11 hommes) ; Liu et al. 2019 (ocytocine intacte, LC-MS, 12 sujets) ; Mayo Clinic Laboratories (zinc 60 à 106 µg/dL ; cuivre H 73 à 129, F 77 à 206 µg/dL ; glucagon ≤ 159 pg/mL, ELISA) ; Nakao et al. 1978 (β-endorphine, 5 sujets) ; Jahnen-Dechent et Ketteler 2012 (magnésium sérique 0,65 à 1,05 mmol/L).</p>
+  </section>
+</div>
+
+<script>
+(() => {
+  // lo, hi : plage normale ; cyc(h) : valeur typique à l'heure h ; tag : solidité du chiffre
+  // lo/hi : plage de référence (F = femme quand le socle change la plage) ; p(h) : place dans la plage à l'heure h (0 = bas, 1 = haut)
+  const MOLS = [
+    {n:"Dopamine",      c:"#6fa8ff", unit:"pg/mL",  lo:2,    hi:30,   q:"Boosté aujourd'hui ?",             tag:"labo",      p:h=>.30+.25*day(h)},
+    {n:"Noradrénaline", c:"#ff8c42", unit:"pg/mL",  lo:70,   hi:750,  q:"Sur les nerfs ?",                  tag:"labo",      p:h=>.20+.45*day(h)},
+    {n:"Adrénaline",    c:"#ffb38a", unit:"pg/mL",  lo:5,    hi:111,  q:"Un coup de stress ?",              tag:"labo",      p:h=>.20+.40*day(h)},
+    {n:"Cortisol",      c:"#e5383b", unit:"nmol/L", lo:102,  hi:535,  q:"Stressé aujourd'hui ?",            tag:"labo",      p:h=>.05+.85*cort(h)},
+    {n:"Mélatonine",    c:"#7fd1a8", unit:"pg/mL",  lo:5,    hi:200,  q:"Dans le noir, ou sous les écrans ?",tag:"labo",     p:h=>.02+.40*night(h)},
+    {n:"Sérotonine",    c:"#c79bff", unit:"ng/mL",  lo:50,   hi:330,  q:"De bonne humeur, patient ?",       tag:"labo",      p:h=>.45+.05*day(h)},
+    {n:"Glutamate",     c:"#ffd37a", unit:"µmol/L", lo:13,   hi:148,  q:"La tête qui tourne à fond ?",      tag:"labo",      p:h=>.30+.20*meal(h)},
+    {n:"GABA",          c:"#5fd0e6", unit:"µmol/L", lo:.12,  hi:.20,  q:"Détendu, ou à cran ?",             tag:"recherche", p:h=>.45+.10*(1-day(h))},
+    {n:"Ocytocine",     c:"#e48bc4", unit:"pg/mL",  lo:3,    hi:214,  q:"Du lien, des câlins hier ?",       tag:"recherche", p:h=>.15+.25*contact(h)},
+    {n:"Testostérone",  c:"#d9a07a", unit:"nmol/L", lo:8.3,  hi:30,   loF:.15, hiF:1.7, q:"En forme, côté désir ?", tag:"labo", p:h=>.35+.30*testo(h)},
+    {n:"Œstradiol",     c:"#ff9ecf", unit:"pg/mL",  lo:10,   hi:40,   loF:15,  hiF:350, q:"Côté cycle, ça va ?", tag:"labo", p:h=>.40+.05*testo(h)},
+    {n:"Progestérone",  c:"#b48cff", unit:"ng/mL",  lo:.02,  hi:.20,  loF:.1,  hiF:24,  q:"Plutôt calme ?", tag:"labo", p:h=>.40+.05*night(h)},
+    {n:"Prolactine",    c:"#f2d0a4", unit:"ng/mL",  lo:4,    hi:15.2, loF:4.8, hiF:23.3, q:"Bien dormi ?", tag:"labo", p:h=>.25+.40*night(h)},
+    {n:"DHEA-S",        c:"#c9a45c", unit:"µg/dL",  lo:105,  hi:728,  loF:83,  hiF:377, q:"Du ressort ?", tag:"labo", p:h=>.40+.10*cort(h)},
+    {n:"T4 libre",      c:"#8fd3c7", unit:"ng/dL",  lo:.9,   hi:1.7,  q:"Le moteur tourne ?",               tag:"labo",      p:h=>.48+.04*day(h)},
+    {n:"Insuline",      c:"#a3e36b", unit:"µUI/mL", lo:2.6,  hi:24.9, q:"Tu as bien mangé ?",               tag:"labo",      p:h=>.10+.75*meal(h)},
+    {n:"Leptine",       c:"#e6c86e", unit:"ng/mL",  lo:.7,   hi:5.3,  loF:3.3, hiF:18.3, q:"Rassasié ?", tag:"labo", p:h=>.40+.20*night(h)},
+    {n:"Ghréline",      c:"#f08a5d", unit:"pg/mL",  lo:520,  hi:700,  q:"Une petite faim ?",                tag:"labo",      p:h=>.20+.60*premeal(h)},
+    {n:"Vasopressine",  c:"#6fc3ff", unit:"pg/mL",  lo:0,    hi:6.9,  q:"Tu as assez bu ?",                 tag:"labo",      p:h=>.30+.15*night(h)},
+    {n:"Histamine",     c:"#ff7a9c", unit:"ng/mL",  lo:0,    hi:1.0,  q:"Le nez qui gratte ?",              tag:"labo",      p:h=>.30+.05*day(h)},
+    {n:"β-endorphine",  c:"#ffe08a", unit:"pg/mL",  lo:4.7,  hi:6.9,  q:"Un effort, un fou rire ?",         tag:"recherche", p:h=>.25+.45*cort(h)},
+    {n:"Glucagon",      c:"#9ad0ff", unit:"pg/mL",  lo:0,    hi:159,  q:"Le ventre vide ?",                 tag:"labo",      p:h=>.25+.45*premeal(h)},
+    {n:"Zinc",          c:"#b8c4d6", unit:"µg/dL",  lo:60,   hi:106,  q:"Assez de zinc dans l'assiette ?",  tag:"labo",      p:h=>.55-.15*meal(h)},
+    {n:"Cuivre",        c:"#e08a5a", unit:"µg/dL",  lo:73,   hi:129,  loF:77, hiF:206, q:"Le cuivre, ça va ?", tag:"labo", p:h=>.45+.03*day(h)},
+    {n:"Magnésium",     c:"#f2f2f2", unit:"mmol/L", lo:.65,  hi:1.05, q:"Assez de magnésium ?",             tag:"labo",      p:h=>.50+.03*day(h)}
+  ];
+  // formes des cycles (0..1), heure h de 0 à 24
+  const wrap = h => ((h%24)+24)%24;
+  function day(h){ h=wrap(h); return h<7||h>=23? .05 : Math.sin((h-7)/16*Math.PI)*.9+.1; }
+  function awake(h){ h=wrap(h); return h>=7&&h<23? (h-7)/16 : Math.max(0, 1-(h<7? h+1 : h-23+1)/8); }
+  function night(h){ h=wrap(h); const d = h>=21? h-21 : h+3; return h>=21||h<8? Math.sin(Math.min(1,d/11)*Math.PI) : 0; }
+  function cort(h){ h=wrap(h); const d=((h-7.5)+24)%24; return d<16? Math.exp(-d/5.5) : .08 + (d-16)/8*.6; }
+  function testo(h){ h=wrap(h); return .5+.5*Math.cos((h-7)/24*2*Math.PI); }
+  function meal(h){ h=wrap(h); return [8,12.5,19.5].reduce((s,m)=>{ const d=h-m; return s + (d>=0&&d<3? Math.sin(d/3*Math.PI):0); },0); }
+  function premeal(h){ h=wrap(h); return [8,12.5,19.5].reduce((s,m)=>{ const d=m-h; return s + (d>=0&&d<2.5? 1-d/2.5:0); },0); }
+  function contact(h){ h=wrap(h); return (h>18&&h<23)? Math.sin((h-18)/5*Math.PI) : 0; }
+
+  const IDX = Object.fromEntries(MOLS.map((m,i)=>[m.n,i]));
+  const SYN = [["Dopamine","Noradrénaline",.5],["Adrénaline","Noradrénaline",.5],["Cortisol","Noradrénaline",.4],["Glutamate","GABA",-.5],["Ocytocine","Cortisol",-.35],["Leptine","Ghréline",-.4],["Insuline","Ghréline",-.3],["Insuline","Glucagon",-.5],["Zinc","Cuivre",-.5]];
+  const S = MOLS.map(()=>MOLS.map(()=>0)); SYN.forEach(([a,b,w])=>{ S[IDX[a]][IDX[b]]=w; S[IDX[b]][IDX[a]]=w; });
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  let fem=true;
+  function socle(){ MOLS.forEach(m=>{ m.L=(fem&&m.loF!=null)?m.loF:m.lo; m.Hh=(fem&&m.hiF!=null)?m.hiF:m.hi; m.mid=(m.L+m.Hh)/2; m.w=(m.Hh-m.L); }); }
+  MOLS.forEach((m,i)=>{
+    m.cx=.5+(i-12)*.0032; m.hw=.32+(i%5)*.02; m.hh=.70+(i%4)*.04; m.by=.1+(i%3)*.012;
+    m.cyc=h=>{ return m.L+m.w*m.p(h); };
+    m.set=0; m.nat=rnd(-.06,.06); m.nz=0; m.prev=0; m.rate=0; m.tr=[];
+  });
+  socle(); MOLS.forEach(m=>{ m.val=m.cyc(8); m.prev=m.val; });
+  const toU = (m,val) => Math.max(-1.2, Math.min(1.2, (val-m.mid)/m.w));   // plage normale = [-0,5 ; +0,5]
+
+  // canvas principal
+  const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let W=960,H=600,dpr=1;
+  function fit(c){ const r=c.getBoundingClientRect(); const w=Math.max(160,r.width); const h=w*(c===cv?10/16:3/4); c.width=w*dpr; c.height=h*dpr; c.getContext('2d').setTransform(dpr,0,0,dpr,0,0); return [w,h]; }
+  // petits multiples
+  const multi=document.getElementById('multi'); const cells=[];
+  MOLS.forEach((m,i)=>{
+    const d=document.createElement('div'); d.className='cell';
+    d.innerHTML=`<span class="t" style="color:${m.c}">${m.n}</span><canvas aria-label="U de ${m.n} en ${m.unit}"></canvas><span class="u" id="mu-${i}"></span>`;
+    multi.appendChild(d); cells.push({c:d.querySelector('canvas'),w:200,h:150});
+  });
+  function size(){ dpr=Math.min(window.devicePixelRatio||1,2); [W,H]=fit(cv); cells.forEach(o=>{ [o.w,o.h]=fit(o.c); }); }
+
+  const PX=(m,u,v)=>[(m.cx+u*m.hw)*W, H-(m.by+v*m.hh)*H];
+  let playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, speed=1, showLines=false, t=0, hr=8;
+  const DAY=60; const trail=[];
+  const fmt=v=>v.toFixed(2).replace('.',',').replace('-','−');
+  const fnum=v=> v===0?'0':(v>=100? v.toFixed(0) : v>=10? v.toFixed(1) : v>=.1? v.toFixed(2) : v.toFixed(3)).replace('.',',');
+
+  // liste (pourquoi un U) : on garde la liste existante, adaptée
+  const list=document.getElementById('list'); list.innerHTML='';
+  const WHY={"Dopamine":"Celle du sang vient surtout du corps : un calque du corps, pas la porte de l'accumbens.","Noradrénaline":"Vigilance. Sous stress, au plus haut environ 15 min après, revenue en 30 min (Petrakova 2015). Debout, la plage monte à 1 700 pg/mL.","Adrénaline":"Le coup de fouet : environ 3,5 fois sa valeur de repos juste après un stress (Walther 2024). Sensible au prélèvement.","Cortisol":"Pic 30 à 45 min après le réveil, creux vers minuit. Le repos du cortisol s'accorde avec le début de la mélatonine (Weibel et Brandenberger 2002).","Mélatonine":"L'horloge de la nuit : basse le jour, pic vers 3 h ; de nuit, 62,5 pg/mL à 15-20 ans, 29,2 à 70-90 ans (Waldhauser 1988).","Sérotonine":"Portée par les plaquettes, très stable. Celle du corps, pas celle du cerveau.","Glutamate":"Monte un peu après les repas.","GABA":"Une plage de recherche étroite, sur une seule petite étude d'hommes (de Bie 2022).","Ocytocine":"Calque fragile : selon le dosage, on capte aussi d'autres molécules (McCullough 2013).","Testostérone":"Le socle change tout : homme 8,3 à 30, femme 0,15 à 1,7 nmol/L. Plus haute le matin.","Œstradiol":"Compte aussi chez l'homme ; chez la femme, la plage couvre tout le cycle.","Progestérone":"Chez la femme, presque nulle avant l'ovulation, haute après ; ici, la plage du cycle entier.","Prolactine":"Monte pendant le sommeil.","DHEA-S":"Baisse à chaque décennie : l'âge, le facteur le plus lent, fait descendre la bille (plage des 18-30 ans ici).","T4 libre":"Très stable d'un jour à l'autre.","Insuline":"Suit les repas.","Leptine":"Dépend de la masse grasse ; plage pour un IMC de 22. Plus haute la nuit.","Ghréline":"Monte avant chaque repas (Cummings 2001), retombe après.","Vasopressine":"Se lit avec l'eau du corps (l'osmolalité).","Histamine":"Dans le sang total, portée par les basophiles ; ici, le plasma.","β-endorphine":"Calque fragile : pas de plage clinique ; 5,8 ± 1,1 pg/mL après extraction, sur 5 sujets (Nakao 1978) ; pic le matin.","Glucagon":"La bascule de l'insuline : monte à jeun, quand l'insuline descend.","Zinc":"Cousine du cuivre : le zinc fait fabriquer dans l'intestin la métallothionéine, qui retient le cuivre (Brewer 1985). Baisse après les repas.","Cuivre":"Cousine du zinc : quand le zinc monte, le cuivre descend. Le socle change la plage : H 73 à 129, F 77 à 206 µg/dL.","Magnésium":"Le réglage des parois : cofacteur de plus de 600 enzymes, bouchon du récepteur NMDA (Nowak 1984, Mayer 1984). Quand il baisse, le seuil d'excitabilité baisse de 2 à 5 mV (in vitro, Mody 1987). Le sang ne lit que 0,3 % du magnésium du corps."};
+  MOLS.forEach((m,i)=>{ const d=document.createElement('div'); d.className='mol';
+    d.innerHTML=`<span class="dot" style="background:${m.c}"></span><span class="name">${m.n}<span class="reg">${m.tag==='labo'?'PLAGE DE LABO':'RECHERCHE'}</span>${m.loF!=null?'<span class="reg">♀ ♂</span>':''}</span><span class="state" id="st${i}"></span><span class="why">${WHY[m.n]}</span>`; list.appendChild(d); });
+  // réglages du perso
+  const facs=document.getElementById('facs'); facs.innerHTML='';
+  const word=v=>v<-.6?'bien plus bas':v<-.25?'un peu bas':v<=.25?'comme d\'habitude':v<=.6?'un peu haut':'bien plus haut';
+  MOLS.forEach((m,i)=>{ const w=document.createElement('label'); w.className='fac'; w.htmlFor='p-'+i;
+    w.innerHTML=`<span><b><span style="color:${m.c}">●</span> ${m.n} · ${m.q}</b><output id="po-${i}">comme d'habitude</output></span><input id="p-${i}" type="range" min="-1" max="1" step="0.05" value="0">`;
+    facs.appendChild(w); w.querySelector('input').addEventListener('input',e=>{ m.set=parseFloat(e.target.value); document.getElementById('po-'+i).textContent=word(m.set); document.getElementById('ro-h').textContent='perso'; }); });
+  function setAll(fn,l){ MOLS.forEach((m,i)=>{ m.set=fn(); document.getElementById('p-'+i).value=m.set; document.getElementById('po-'+i).textContent=word(m.set); }); document.getElementById('ro-h').textContent=l; }
+
+  function step(dt){
+    const h=dt*speed; t+=h; hr=wrap(8+24*t/DAY);
+    MOLS.forEach(m=>{ m.nz+=(rnd(-1,1)-m.nz)*Math.min(1,h/1.2); });
+    const mg=MOLS[IDX["Magnésium"]]; const exc=1+3*Math.max(0,-(mg.u==null?0:mg.u)-.1);
+    MOLS.forEach((m,i)=>{
+      let nz=m.nz; MOLS.forEach((o,j)=>{ if(S[i][j]) nz+=S[i][j]*o.nz; });
+      m.prev=m.val;
+      m.val = Math.max(0, m.cyc(hr) + m.w*(m.set*.6 + m.nat + .05*nz*(m===mg?1:exc)));
+      m.rate += (Math.abs(m.val-m.prev)/Math.max(h,1e-3)/m.w*6 - m.rate)*Math.min(1,h/1.5);
+      m.u = toU(m,m.val);
+      m.ht = Math.max(.06, Math.min(.92, .12 + m.rate*.9));
+      const floor=Math.min(1,(m.u*m.u)); m.v=Math.min(Math.abs(m.u)>=1?1.08:.9, floor + m.ht*(1-Math.min(.95,floor)));
+    });
+  }
+  function bowl(c,w,h,m,col,alpha){ // dessine un U dans un rectangle
+    const P=(u,v)=>[w*(.5+u*.42), h-(.1+v*.78)*h];
+    c.beginPath(); for(let k=0;k<=50;k++){ const u=-1+2*k/50; const [x,y]=P(u,u*u); k?c.lineTo(x,y):c.moveTo(x,y);} const [xr,yr]=P(1,1),[xl,yl]=P(-1,1); c.lineTo(xr,yr); c.lineTo(xl,yl); c.closePath();
+    const [,yb]=P(0,0),[,yt]=P(0,1); const g=c.createLinearGradient(0,yb,0,yt); g.addColorStop(0,col+'40'); g.addColorStop(1,col+'00'); c.fillStyle=g; c.globalAlpha=alpha; c.fill(); c.globalAlpha=1;
+    c.beginPath(); for(let k=0;k<=50;k++){ const u=-1+2*k/50; const [x,y]=P(u,u*u); k?c.lineTo(x,y):c.moveTo(x,y);} c.strokeStyle=col; c.lineWidth=1; c.stroke();
+    return P;
+  }
+  function drawCells(){
+    MOLS.forEach((m,i)=>{
+      const o=cells[i], c=o.c.getContext('2d'), w=o.w, h=o.h; c.clearRect(0,0,w,h);
+      const P=bowl(c,w,h,m,m.c,.6);
+      // plage normale au fond
+      const [x1,yb]=P(-.5,0), [x2]=P(.5,0); c.fillStyle=m.c; c.globalAlpha=.25; c.fillRect(x1,yb-3,x2-x1,6); c.globalAlpha=1;
+      c.font=`9px ${css('--mono')}`; c.fillStyle=css('--mute'); c.textAlign='center';
+      c.fillText(fnum(m.L),x1,yb+12); c.fillText(fnum(m.Hh),x2,yb+12);
+      const [xb,yb2]=P(m.u,m.v); c.beginPath(); c.arc(xb,yb2,4.5,0,Math.PI*2); c.fillStyle=m.c; c.fill();
+      document.getElementById('mu-'+i).textContent=`${fnum(m.val)} ${m.unit} · plage ${fnum(m.L)} à ${fnum(m.Hh)}${m.loF!=null?(fem?' ♀':' ♂'):''}`;
+    });
+  }
+  function drawU(m){ const path=()=>{ ctx.beginPath(); for(let k=0;k<=60;k++){ const u=-1+2*k/60; const [x,y]=PX(m,u,u*u); k?ctx.lineTo(x,y):ctx.moveTo(x,y);} };
+    path(); const [xr,yr]=PX(m,1,1),[xl,yl]=PX(m,-1,1); ctx.lineTo(xr,yr); ctx.lineTo(xl,yl); ctx.closePath();
+    const [,yb]=PX(m,0,0),[,yt]=PX(m,0,1); const g=ctx.createLinearGradient(0,yb,0,yt); g.addColorStop(0,m.c+'3a'); g.addColorStop(1,m.c+'00'); ctx.fillStyle=g; ctx.globalAlpha=.5; ctx.fill(); ctx.globalAlpha=1;
+    path(); ctx.strokeStyle=m.c; ctx.globalAlpha=.55; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1; }
+  function draw(){
+    ctx.clearRect(0,0,W,H); MOLS.forEach(drawU);
+    const ref=MOLS[4]; const [xl,yl]=PX(ref,-1,1),[xr,yr]=PX(ref,1,1);
+    ctx.font=`11px ${css('--mono')}`; ctx.fillStyle=css('--mute');
+    ctx.textAlign='left'; ctx.fillText('← sous la plage', Math.max(4,xl-14), yl-22);
+    ctx.textAlign='right'; ctx.fillText('au-dessus →', Math.min(W-4,xr+14), yr-22);
+    ctx.setLineDash([6,5]); ctx.strokeStyle='#ff8c42'; ctx.globalAlpha=.7; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(xl-10,yl); ctx.lineTo(xr+10,yr); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+    ctx.fillStyle='#ff8c42'; ctx.textAlign='center'; ctx.fillText('bord : seuil de brisure', (xl+xr)/2, yl-8);
+    const [x1,yb]=PX(ref,-.5,0),[x2]=PX(ref,.5,0); ctx.fillStyle=css('--fg'); ctx.globalAlpha=.12; ctx.fillRect(x1,yb-4,x2-x1,8); ctx.globalAlpha=1;
+    ctx.fillStyle=css('--mute'); ctx.fillText('fond : la plage de référence de chacune', (x1+x2)/2, yb+18);
+    const [,yTop]=PX(ref,0,.92),[,yBot]=PX(ref,0,.1); const ax=Math.max(6,xl-4);
+    ctx.strokeStyle=css('--mute'); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ax,yBot); ctx.lineTo(ax,yTop); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ax-4,yTop+7); ctx.lineTo(ax,yTop); ctx.lineTo(ax+4,yTop+7); ctx.stroke();
+    ctx.textAlign='left'; ctx.fillText('très en jeu', ax+6, yTop+4); ctx.fillText('discrète', ax+6, yBot);
+    const R=Math.max(4.5,W*.0065); const P=MOLS.map(m=>PX(m,Math.max(-1.15,Math.min(1.15,m.u)),m.v));
+    let gx=0,gy=0; P.forEach(([x,y])=>{gx+=x;gy+=y;}); gx/=P.length; gy/=P.length;
+    const uu=MOLS.map(m=>m.u+.5); const Sv=uu.reduce((a,b)=>a+b,0)/uu.length;
+    let pair=0,n=0; for(let i=0;i<uu.length;i++) for(let j=i+1;j<uu.length;j++){ pair+=Math.abs(uu[i]-uu[j]); n++; } pair/=n;
+    let dmin=9,who=''; MOLS.forEach(m=>{ const d=1-Math.abs(m.u); if(d<dmin){dmin=d;who=m.n;} });
+    if(showLines){ ctx.strokeStyle=css('--or'); ctx.globalAlpha=.18; for(let i=0;i<P.length;i++) for(let j=i+1;j<P.length;j++){ ctx.beginPath(); ctx.moveTo(...P[i]); ctx.lineTo(...P[j]); ctx.stroke(); } ctx.globalAlpha=1; }
+    MOLS.forEach((m,i)=>{ const [x,y]=P[i]; m.tr.push([x,y]); if(m.tr.length>240) m.tr.shift();
+      ctx.strokeStyle=m.c; ctx.globalAlpha=.3; ctx.lineWidth=1.2; ctx.beginPath(); m.tr.forEach(([a,b],k)=>k?ctx.lineTo(a,b):ctx.moveTo(a,b)); ctx.stroke(); ctx.globalAlpha=1;
+      ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); if(m.v>1){ ctx.setLineDash([3,3]); ctx.strokeStyle=m.c; ctx.lineWidth=2; ctx.stroke(); ctx.setLineDash([]); } else { ctx.fillStyle=m.c; ctx.fill(); ctx.strokeStyle=css('--bg'); ctx.lineWidth=1.2; ctx.stroke(); }
+      const side=m.u<-.5?'sous la plage':m.u>.5?'au-dessus':'dans la plage';
+      document.getElementById('st'+i).textContent=`${fnum(m.val)} ${m.unit} · ${side}`; });
+    trail.push([gx,gy]); if(trail.length>300) trail.shift();
+    ctx.strokeStyle=css('--or'); ctx.globalAlpha=.4; ctx.lineWidth=1.4; ctx.beginPath(); trail.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); ctx.globalAlpha=1;
+    ctx.strokeStyle=css('--or'); ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(gx,gy,R*1.8,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle=css('--or-glow'); ctx.beginPath(); ctx.arc(gx,gy,R*1.8,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=css('--fg'); ctx.font=`600 13px ${css('--body')}`; ctx.textAlign='left'; ctx.fillText('le soi', gx+R*1.8+6, gy-10);
+    document.getElementById('ro-e').textContent=Math.floor(hr)+' h';
+    { const mg=MOLS[IDX["Magnésium"]]; document.getElementById('ro-mg').textContent= mg.u<-.4?'abaissée':'tenue'; }
+    document.getElementById('ro-a').textContent=fmt(pair);
+    document.getElementById('ro-s').textContent=fmt(Sv);
+    document.getElementById('ro-d').textContent=who+' '+fmt(dmin);
+    drawCells();
+  }
+  let last=performance.now();
+  function loop(now){ const dt=Math.min(.05,(now-last)/1000); last=now; if(playing) step(dt); draw(); requestAnimationFrame(loop); }
+  const bp=document.getElementById('play'); const syncPlay=()=> bp.textContent=playing?'⏸ Pause':'▶ Lancer';
+  bp.addEventListener('click',()=>{ playing=!playing; syncPlay(); });
+  document.getElementById('norm').addEventListener('click',()=>setAll(()=>0,'dans la plage'));
+  const bs=document.getElementById('socle'); bs.addEventListener('click',()=>{ fem=!fem; socle(); bs.textContent=fem?'♀ Socle : femme':'♂ Socle : homme'; MOLS.forEach(m=>m.tr=[]); });
+  document.getElementById('ex').addEventListener('click',()=>setAll(()=>Math.round(rnd(-.9,.9)*20)/20,'une journée'));
+  const bl=document.getElementById('lines'); bl.addEventListener('click',()=>{ showLines=!showLines; bl.textContent=showLines?'〰️ Cacher les écarts':'〰️ Montrer les écarts'; });
+  document.getElementById('vit').addEventListener('input',e=>speed=parseFloat(e.target.value));
+  window.addEventListener('resize',size);
+  size(); syncPlay(); step(.02); requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

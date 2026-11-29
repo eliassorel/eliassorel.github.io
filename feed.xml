@@ -6,7 +6,15 @@
 <atom:link href="https://eliassorel.com/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Open preprints by Elias Sorel (French, with English abstracts) on the living world, matter and the cosmos. Each work has a DOI on Zenodo.</description>
 <language>en</language>
-<lastBuildDate>Mon, 02 Nov 2026 19:30:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 15:00:00 +0000</lastBuildDate>
+<item>
+<title>The Equation of the Self: a journey through the individual (Free Will · Imbalance · Self), version 2</title>
+<link>https://eliassorel.com/papiers/l-equation-du-soi/</link>
+<guid isPermaLink="false">https://doi.org/10.5281/zenodo.23858442#v2</guid>
+<pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate>
+<dc:creator>Elias Sorel</dc:creator>
+<description>Version 2 of L'Équation du soi (The Equation of the Self): the self as an equation to be tested, SELF = (M ⟷ P) × C(t). New cover, 223 references, a closing page of eight citable claims, and 17 living figures online, each linked by a QR code from the PDF. DOI: https://doi.org/10.5281/zenodo.23858442</description>
+</item>
 <item>
 <title>The mitochondrion, complexity as a debt rather than a conquest (Endosymbiosis · Bioenergetics · Eukaryogenesis), version 3</title>
 <link>https://eliassorel.com/papiers/la-mitochondrie/</link>

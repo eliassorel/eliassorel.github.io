@@ -1,0 +1,214 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le pont des sens</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Figure 14 du papier : fond de page clair (photocopiable), zones de tracé et écrins nuit. */
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#14122b;--nuit2:#120f29;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9;--ok:#2f9e74;--deb:#c9822b;--rouge:#d2553f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:"Cormorant Garamond",serif;font-size:1.4rem;margin:0;line-height:1.15}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.plot{background:var(--nuit);border-radius:14px;padding:10px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.ctrl{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.ctrl label{font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ctrl label .v{font-family:"JetBrains Mono",monospace;color:var(--orT)}
+input[type=range]{width:100%;accent-color:#b08a2e;min-height:32px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row button{font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+.row button.on{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+.tag{display:inline-block;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:1px}
+.tag.ok{background:var(--ok)}.tag.sim{background:var(--vio)}.tag.mod{background:#5d6170}
+.ecrins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.ecrins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1;overflow-wrap:anywhere}
+.ecrin .k{font-size:.78rem;color:#b9b5d6}
+.ecrin.alerte .n{color:#ff8a6e}
+.etabli{background:var(--nuit2);color:#e8e6f6;border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+@media (max-width:820px){.etabli{grid-template-columns:repeat(2,minmax(0,1fr))}.etabli .big{grid-column:1/-1}}
+.etabli .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.etabli .big .n{font-size:2.1rem}
+.etabli .k{font-size:.8rem;color:#b9b5d6}
+.etabli .hd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem;color:#e8e6f6}
+.etabli .note{grid-column:1/-1;font-size:.82rem;color:#b9b5d6;border-top:1px solid #2c2852;padding-top:8px}
+.src{color:var(--mute);font-size:.8rem}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+.flow{stroke-dasharray:10 8;animation:flow var(--d,1.6s) linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion: reduce){.flow{animation:none}}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 14 · L'Équation du soi · le pont · 23/10/2026</span>
+  <h1>Le pont : quand le bain règle les sens</h1>
+  <p>Le seuil d'un sens n'est pas fixe. Il bouge avec le bain. Le bain règle le seuil, le seuil règle ce qui entre, et ce qui entre fait bouger le bain. Une boucle en 3 étapes. Tant que son gain g reste sous 1, elle se calme. Au-dessus de 1, une spirale peut partir.</p>
+
+  <div class="grid">
+    <div class="col">
+      <span class="lab"><span class="tag mod">MODÈLE</span>la boucle en 3 étapes</span>
+      <div class="plot"><svg id="boucle" viewBox="0 0 420 330" role="img" aria-label="Boucle : bain, seuil du sens, entrée perçue, retour au bain"></svg></div>
+    </div>
+    <div class="col">
+      <span class="lab"><span class="tag sim">SIMULÉ</span>3 niveaux, 1 seuil, une entrée en créneaux</span>
+      <div class="plot"><svg id="sim" viewBox="0 0 620 470" role="img" aria-label="Simulation : les places u_1, u_2, u_3, le seuil du sens et l'entrée au fil du temps"></svg></div>
+    </div>
+  </div>
+
+  <div class="ctrl">
+    <label for="g"><span>Gain de boucle g</span><span class="v" id="gv">g = 0,60</span></label>
+    <input id="g" type="range" min="0.2" max="2" step="0.05" value="0.6" aria-describedby="gtxt">
+    <p id="gtxt" class="cap">Sous 1 : la boucle se calme. Au-dessus de 1 : une spirale peut partir.</p>
+    <div class="row">
+      <button data-g="0.6" class="on">g = 0,60 · calme</button>
+      <button data-g="1.6">g = 1,60 · spirale</button>
+      <button id="re">Relancer</button>
+    </div>
+  </div>
+
+  <div class="ecrins" id="ecrins"></div>
+
+  <div class="etabli">
+    <div class="hd"><span class="tag ok">ÉTABLI</span>Après une nuit blanche, la douleur à la chaleur arrive plus tôt.</div>
+    <div class="big"><div class="n">43,89 → 42,47 °C</div><div class="k">seuil de douleur à la chaleur, avant et après la nuit blanche</div></div>
+    <div><div class="n">−1,42 °C</div><div class="k">le seuil descend</div></div>
+    <div><div class="n">n = 25</div><div class="k">personnes</div></div>
+    <div><div class="n">p = 0,0002</div><div class="k">écart avec le sommeil normal</div></div>
+    <p class="note">C'est une co-variation : le bain bouge et le seuil bouge ensemble. Ce n'est pas la preuve que le bain en est la cause.</p>
+  </div>
+
+  <p class="pierre">« Le 1 n'est pas dans la substance, il est dans la loi. Une loi commune à deux mondes qui ne se touchent jamais, ce n'est plus une ressemblance : c'est une structure du réel. »<br><span class="sig">Elias Sorel, 2026</span></p>
+
+  <p class="cap"><b>MODÈLE.</b> Seuil du sens : θ_s = θ_min + (θ_max − θ_min) · sig(θ_s0 + Σ_i β_si · (u_i − ½)), avec des β_si de signes mixtes. Entrée perçue : f̃ = G(f − θ_s), G bornée et saturante (ici tanh, nulle sous le seuil). C'est f̃ qui entre dans le bain et fait bouger les u_i. Pas d'emballement si L_bain · L_G · (L_θ + L_θR · L_R · L_D←u) &lt; 1 : c'est une condition suffisante de petit gain. La page la résume en un seul nombre, g, le produit des pentes les plus fortes le long de la boucle. Au-dessus de 1, la condition ne tient plus : une spirale peut partir, sans y être obligée. Un débordement est alors une prédiction du modèle, pas un défaut.</p>
+  <p class="cap"><b>SIMULÉ.</b> Courbes, billes et écrins de la simulation : calculés par la page, avec des valeurs choisies pour la forme (θ_min = 0,10 ; θ_max = 0,90 ; β = −2,2 ; −1,2 ; +0,4). Ce ne sont pas des données. Le rebord de chaque niveau est à u = 1. La bille ne veut rien : elle suit la boucle.</p>
+  <p class="src">Source : Krause et al. 2019, J Neurosci.</p>
+</div>
+
+<script>
+(function(){
+const ns='http://www.w3.org/2000/svg';
+const fmt=(x,d=2)=>x.toFixed(d).replace('.',',').replace('-','−');
+function mk(sv){return (t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;};}
+const COL=['#2fbf8a','#5b8cf0','#f08a3e'];
+
+/* ---------- la boucle ---------- */
+const bs=document.getElementById('boucle'),be=mk(bs);
+const defs=be('defs',{});
+['or','rouge'].forEach((n,i)=>{const m=be('marker',{id:'ar-'+n,viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);be('path',{d:'M0,0 L10,5 L0,10 Z',fill:i?'#ff7a64':'#d8b25a'},m);});
+const N={bain:[210,62],seuil:[342,228],entree:[78,228]};
+const arcs=[
+ {d:'M262,92 Q330,120 336,184',lab:'règle',lx:368,ly:130},
+ {d:'M282,252 Q210,286 140,252',lab:'filtre',lx:210,ly:292},
+ {d:'M84,184 Q90,120 158,92',lab:'fait bouger',lx:56,ly:130}];
+const arcEls=arcs.map(a=>{const p=be('path',{d:a.d,fill:'none',stroke:'#d8b25a','stroke-width':3,class:'flow','marker-end':'url(#ar-or)'});
+ const t=be('text',{x:a.lx,y:a.ly,fill:'#b9b5d6','font-size':13,'text-anchor':'middle','font-family':'Inter, sans-serif','font-style':'italic'});t.textContent=a.lab;return p;});
+// le dehors
+be('path',{d:'M18,316 L52,262',stroke:'#8f88c9','stroke-width':2,fill:'none','marker-end':'url(#ar-or)'});
+const tf=be('text',{x:10,y:308,fill:'#8f88c9','font-size':12,'font-family':'JetBrains Mono, monospace'});tf.textContent='f';
+const tf2=be('text',{x:24,y:324,fill:'#8f88c9','font-size':11,'font-family':'Inter, sans-serif'});tf2.textContent='le dehors';
+function node(k,titre,sous,form){const [x,y]=N[k];const w=k==='bain'?132:136;
+ be('rect',{x:x-w/2,y:y-34,width:w,height:68,rx:12,fill:'#221e45',stroke:'#d8b25a','stroke-width':1.5});
+ const t=be('text',{x,y:y-8,fill:'#f3e2b0','font-size':15,'text-anchor':'middle','font-family':'Cormorant Garamond, serif','font-weight':600});t.textContent=titre;
+ const s=be('text',{x,y:y+12,fill:'#e8e6f6','font-size':13,'text-anchor':'middle','font-family':'JetBrains Mono, monospace'});s.textContent=sous;
+ if(form){const f=be('text',{x,y:y+27,fill:'#a9a3dc','font-size':9.5,'text-anchor':'middle','font-family':'Inter, sans-serif'});f.textContent=form;}}
+node('bain','1 · le bain','u₁ u₂ u₃','les places dans les plages');
+node('seuil','2 · le seuil','θ_s','sig(θ_s0 + Σ β·(u − ½))');
+node('entree','3 · l\'entrée','f̃','G(f − θ_s)');
+const gBig=be('text',{x:210,y:178,fill:'#d8b25a','font-size':30,'text-anchor':'middle','font-family':'Cormorant Garamond, serif','font-weight':600});
+const gSub=be('text',{x:210,y:200,fill:'#b9b5d6','font-size':12,'text-anchor':'middle','font-family':'Inter, sans-serif'});
+// la goutte qui fait le tour
+const tour=arcEls.map(p=>({p,L:p.getTotalLength()}));
+const goutte=be('circle',{r:6,fill:'#fff3cf'});
+
+/* ---------- la simulation ---------- */
+const ss=document.getElementById('sim'),se=mk(ss);
+const P={tmin:.10,tmax:.90,t0:0,beta:[-2.2,-1.2,.4],w:[.90,.40,.20],c:[.5,.5,.5],tau:[1,1.5,2.2],k:3,fLo:.2,fHi:.53};
+const LIP=P.k*(P.tmax-P.tmin)/4*P.beta.reduce((s,b,i)=>s+Math.abs(b*P.w[i]),0); // g = LIP * m
+const sig=z=>1/(1+Math.exp(-z));
+let g=.6,m=g/LIP,u=P.c.slice(),t=0,hist=[],uMax=0,nDeb=0,wasOut=false;
+const W=60,X0=50,X1=600,YT=170,YB=440,Ymax=1.25;
+const X=s=>X0+s/W*(X1-X0),Y=v=>YB-Math.max(-.02,Math.min(Ymax,v))/Ymax*(YB-YT);
+const fOf=t=>{const r=t%20;return (r>=6&&r<14)?P.fHi:P.fLo;};
+// fond des courbes
+for(const v of[0,.5,1]){se('line',{x1:X0,y1:Y(v),x2:X1,y2:Y(v),stroke:v===1?'#d2553f':'#2a2550','stroke-width':v===1?1.6:1,'stroke-dasharray':v===1?'5 4':''});}
+const tl=(x,y,s,o={})=>{const e=se('text',{x,y,fill:'#b9b5d6','font-size':16,'font-family':'Inter, sans-serif',...o});e.textContent=s;return e;};
+tl(X0-6,Y(1)+4,'1',{'text-anchor':'end',fill:'#ff8a6e'});tl(X0-6,Y(.5)+4,'0,5',{'text-anchor':'end'});tl(X0-6,Y(0)+4,'0',{'text-anchor':'end'});
+tl(X1,Y(1)-6,'rebord (u = 1)',{'text-anchor':'end',fill:'#ff8a6e'});
+tl(X0,YB+24,'temps (60 unités, défile)',{fill:'#8f88c9'});
+const fP=se('path',{fill:'none',stroke:'#8f88c9','stroke-width':1.5,opacity:.8});
+const thP=se('path',{fill:'none',stroke:'#d8b25a','stroke-width':2.5,'stroke-dasharray':'7 5'});
+const uP=COL.map(c=>se('path',{fill:'none',stroke:c,'stroke-width':2.5,'stroke-linejoin':'round'}));
+// légende
+const leg=[['f','#8f88c9'],['θ_s','#d8b25a'],['u₁',COL[0]],['u₂',COL[1]],['u₃',COL[2]]];
+leg.forEach((l,i)=>{const x=X0+20+i*100;se('line',{x1:x-14,y1:YB+42,x2:x-2,y2:YB+42,stroke:l[1],'stroke-width':3});tl(x+2,YB+46,l[0],{fill:l[1],'font-family':'JetBrains Mono, monospace'});});
+// les trois U
+const U=[];
+for(let i=0;i<3;i++){const x=125+i*185,y=72,w=44,h=46,col=COL[i];
+ se('path',{d:`M${x-w},${y-h} C${x-w},${y+h*.9} ${x+w},${y+h*.9} ${x+w},${y-h} Z`,fill:col,opacity:.08});
+ se('path',{d:`M${x-w},${y-h} C${x-w},${y+h*.9} ${x+w},${y+h*.9} ${x+w},${y-h}`,fill:'none',stroke:col,'stroke-width':2.5});
+ const rims=[[x-w,y-h],[x+w,y-h]].map(q=>se('line',{x1:q[0]-7,y1:q[1],x2:q[0]+7,y2:q[1],stroke:'#d2553f','stroke-width':2.5}));
+ const bot=y+h*.425;se('line',{x1:x-7,y1:bot,x2:x+7,y2:bot,stroke:'#d8b25a','stroke-width':3});
+ const b=se('circle',{r:8,fill:col});const hl=se('circle',{r:2.4,fill:'#fff',opacity:.6});
+ const tv=se('text',{x,y:bot+26,fill:col,'font-size':18,'text-anchor':'middle','font-family':'JetBrains Mono, monospace'});
+ const td=se('text',{x:x+w+6,y:y-h-10,fill:'#ff7a64','font-size':15,'text-anchor':'end','font-family':'Inter, sans-serif','font-weight':600});
+ U.push({x,y,w,h,bot,b,hl,tv,td,rims});}
+function placeBille(o,uu,i){const r=8;let bx,by;const dv=Math.max(-1,(uu-.5)*2);
+ if(dv<=1){bx=o.x+dv*o.w*.62;by=o.bot-r-5-Math.abs(dv)*o.h*.95;}
+ else{const p=Math.min(1,(dv-1)/.24);const x1=o.x+o.w*.62,y1=o.bot-r-5-o.h*.95;
+  bx=x1+p*(o.w*.38+r+8);by=y1-Math.sin(p*Math.PI)*12+p*p*(o.h*.9);}
+ o.b.setAttribute('cx',bx);o.b.setAttribute('cy',by);o.hl.setAttribute('cx',bx-2.6);o.hl.setAttribute('cy',by-2.6);
+ o.tv.textContent=(i===0?'u₁':i===1?'u₂':'u₃')+' = '+fmt(uu);
+ const out=uu>1;o.td.textContent=out?'passe le rebord':'';o.rims[1].setAttribute('stroke',out?'#ff7a64':'#d2553f');o.rims[1].setAttribute('stroke-width',out?4:2.5);}
+
+const ecr=document.getElementById('ecrins');
+function step(dt){const f=fOf(t);const y=P.t0+m*P.beta.reduce((s,b,i)=>s+b*(u[i]-.5),0);
+ const th=P.tmin+(P.tmax-P.tmin)*sig(y);const z=f-th;const ft=z>0?Math.tanh(P.k*z):0;
+ for(let i=0;i<3;i++)u[i]+=dt*(P.c[i]-u[i]+P.w[i]*ft)/P.tau[i];
+ t+=dt;return {f,th,ft};}
+let last={f:P.fLo,th:.5,ft:0},acc=0;
+function pathOf(key){let d='';const t0=t-W;hist.forEach((h,j)=>{const xx=X(h.t-t0);if(xx<X0)return;d+=(d?'L':'M')+xx.toFixed(1)+' '+Y(key(h)).toFixed(1);});return d;}
+function render(){
+ fP.setAttribute('d',pathOf(h=>h.f));thP.setAttribute('d',pathOf(h=>h.th));uP.forEach((p,i)=>p.setAttribute('d',pathOf(h=>h.u[i])));
+ U.forEach((o,i)=>placeBille(o,u[i],i));
+ const out=u.some(v=>v>1);
+ ecr.innerHTML=[
+  [fmt(g),'gain de boucle g',g>1],
+  [g<1?'se calme':'spirale possible','état de la boucle',g>1],
+  [fmt(uMax),'u₁ au plus haut',uMax>1],
+  [String(nDeb),'débordements comptés',nDeb>0]].map(e=>`<div class="ecrin${e[2]?' alerte':''}"><div class="n">${e[0]}</div><div class="k">${e[1]}</div></div>`).join('');
+ gBig.textContent='g = '+fmt(g);gBig.setAttribute('fill',g>1?'#ff8a6e':'#d8b25a');
+ gSub.textContent=g<1?'la boucle se calme':'une spirale peut partir';
+ arcEls.forEach(p=>{p.setAttribute('stroke',g>1?'#ff7a64':'#d8b25a');p.setAttribute('marker-end',g>1?'url(#ar-rouge)':'url(#ar-or)');p.style.setProperty('--d',(1.9/Math.max(.3,g)).toFixed(2)+'s');p.setAttribute('stroke-width',(2+1.6*Math.min(g,2)).toFixed(1));});
+}
+function reset(){u=P.c.slice();t=0;hist=[];uMax=0;nDeb=0;wasOut=false;for(let k=0;k<4;k++){/* amorce */}}
+let tg=0,prev=null;
+function loop(ts){if(prev===null)prev=ts;let el=Math.min(.05,(ts-prev)/1000);prev=ts;
+ const steps=Math.round(el*6/.01);for(let s=0;s<steps;s++){last=step(.01);acc+=.01;if(acc>=.1){acc=0;hist.push({t,f:last.f,th:last.th,u:u.slice()});if(hist.length>W*10+2)hist.shift();}
+  uMax=Math.max(uMax,u[0]);const out=u.some(v=>v>1);if(out&&!wasOut)nDeb++;wasOut=out;}
+ render();
+ // goutte
+ tg=(tg+el*(.35+.35*g))%3;const k=Math.floor(tg),q=tour[k];const pt=q.p.getPointAtLength((tg-k)*q.L);goutte.setAttribute('cx',pt.x);goutte.setAttribute('cy',pt.y);goutte.setAttribute('fill',g>1?'#ffd2c6':'#fff3cf');
+ requestAnimationFrame(loop);}
+// pré-remplit l'écran : 60 unités déjà simulées
+function prefill(){for(let s=0;s<W*100;s++){last=step(.01);acc+=.01;if(acc>=.1){acc=0;hist.push({t,f:last.f,th:last.th,u:u.slice()});}uMax=Math.max(uMax,u[0]);const out=u.some(v=>v>1);if(out&&!wasOut)nDeb++;wasOut=out;}}
+function setG(v){g=+v;m=g/LIP;document.getElementById('g').value=g;document.getElementById('gv').textContent='g = '+fmt(g);
+ document.querySelectorAll('.row button[data-g]').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.g-g)<1e-6));}
+document.getElementById('g').addEventListener('input',e=>setG(e.target.value));
+document.querySelectorAll('.row button[data-g]').forEach(b=>b.onclick=()=>{setG(b.dataset.g);reset();prefill();render();});
+document.getElementById('re').onclick=()=>{reset();prefill();render();};
+const qs=new URLSearchParams(location.search);if(qs.get('g'))setG(qs.get('g'));
+prefill();render();requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>

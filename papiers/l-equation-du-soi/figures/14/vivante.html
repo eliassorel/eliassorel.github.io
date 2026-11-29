@@ -1,0 +1,182 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le seuil du tempo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Figure 16 du papier : fond de page clair (photocopiable), zones de tracé et écrins nuit. */
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#14122b;--nuit2:#120f29;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9;--ok:#2f9e74;--sim:#3b6fd1;--mod:#7a5cc9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:"Cormorant Garamond",serif;font-size:1.4rem;margin:0;line-height:1.15}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.eq{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.eq .f{font-family:"JetBrains Mono",monospace;font-size:.92rem;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.plot{background:var(--nuit);border-radius:14px;padding:10px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.ctl label{display:flex;flex-direction:column;gap:2px;font-size:.88rem}
+.ctl .row{display:flex;justify-content:space-between;gap:8px}
+.ctl .v{font-family:"JetBrains Mono",monospace;color:var(--orT)}
+.ctl input[type=range]{width:100%;accent-color:#d8b25a;min-height:32px}
+.ctl button{align-self:flex-start;font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+.ecrins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ecrin{background:var(--nuit2);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.ecrin .k{font-size:.78rem;color:#b9b5d6}
+.tag{display:inline-block;font:700 .66rem Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:1px}
+.tag.ok{background:var(--ok)}.tag.sim{background:var(--sim)}.tag.mod{background:var(--mod)}
+.src{color:var(--mute);font-size:.8rem}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 16 · L'Équation du soi · le seuil du tempo commun · 23/10/2026</span>
+  <h1>Le seuil du tempo commun</h1>
+  <p>Chaque personne a son propre tempo, donné par son bain. Le liant K entre les personnes tire les phases les unes vers les autres. Sous un seuil, chacun tourne à sa vitesse. Au-dessus, un tempo commun apparaît. Plus les bains diffèrent, plus ce seuil est haut.</p>
+
+  <div class="eq">
+    <span><span class="tag mod">MODÈLE</span>Kuramoto, réseau complet</span>
+    <span class="f">dφ_p/dt = ω_p + (K/N) · Σ_q sin(φ_q − φ_p)</span>
+    <span class="f">R_K = | (1/N) · Σ_p e^{iφ_p} |</span>
+    <span><span class="tag ok">ÉTABLI</span>seuil, grand N : <span class="f">K_c = 2 / (π · g(ω̄))</span>. Gaussienne d'écart-type σ_ω : K_c ≈ 1,596 · σ_ω. Lorentzienne de demi-largeur γ : K_c = 2γ.</span>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>A · 40 personnes sur le cercle <span class="tag sim">SIMULÉ</span></h2>
+      <div class="plot"><svg id="svA" viewBox="0 0 400 400" role="img" aria-label="40 points qui tournent sur un cercle, flèche d'or de longueur R_K"></svg></div>
+      <p class="cap">Chaque point est une phase φ_p. Couleur : sa vitesse propre ω_p (bleu plus lent, orange plus rapide). La flèche d'or part du centre ; sa longueur est R_K. R_K = 0 : chacun son tempo. R_K = 1 : un seul tempo.</p>
+    </div>
+    <div class="panel">
+      <div class="ctl">
+        <label><span class="row"><span>K, le liant entre personnes</span><span class="v" id="vK"></span></span><input id="iK" type="range" min="0" max="5" step="0.05" value="1.2"></label>
+        <label><span class="row"><span>σ_ω, l'écart entre les bains</span><span class="v" id="vS"></span></span><input id="iS" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></label>
+        <button id="mix" type="button">🔀 Remélanger les phases</button>
+      </div>
+      <div class="ecrins">
+        <div class="ecrin"><div class="n" id="eKc"></div><div class="k">K_c = 1,596 · σ_ω (seuil, grand N)</div></div>
+        <div class="ecrin"><div class="n" id="eRat"></div><div class="k">K / K_c</div></div>
+        <div class="ecrin"><div class="n" id="eRA"></div><div class="k">R_K en direct (A, 40 points)</div></div>
+        <div class="ecrin"><div class="n" id="eRB"></div><div class="k">R_K sur la courbe B à ce K (200 points)</div></div>
+        <div class="ecrin"><div class="n" id="eLow"></div><div class="k">R_K simulé à K = K_c / 2 (B) : le fond, pas zéro</div></div>
+        <div class="ecrin"><div class="n" id="eHigh"></div><div class="k">R_K simulé à K = 2 · K_c (B)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>B · R_K selon K <span class="tag sim">SIMULÉ</span></h2>
+  <div class="plot"><svg id="svB" viewBox="0 0 640 340" role="img" aria-label="Courbe de R_K en fonction de K, ligne verticale au seuil K_c"></svg></div>
+  <p class="cap">La page calcule elle-même la courbe : N = 200, vitesses ω_p tirées d'une gaussienne d'écart-type σ_ω, 41 valeurs de K de 0 à 5, phases de départ au hasard, R_K moyenné sur la seconde moitié du temps simulé. Ligne d'or : K_c = 1,596 · σ_ω. Ligne violette : le K du curseur. À N fini, la transition est arrondie : sous K_c, R_K ne tombe pas à 0, il garde un fond de hasard ; autour de K_c, la montée est douce au lieu d'être un coude net. Plus N est grand, plus le coude se resserre sur K_c.</p>
+
+  <p class="pierre">« Bains différents, tempo commun. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">Statuts : l'équation est un MODÈLE (une forme, pas une mesure sur des personnes) ; le seuil K_c est ÉTABLI mathématiquement pour ce modèle ; les points, la flèche et la courbe sont SIMULÉS par la page. φ_p : phase (tempo) de la personne p ; ω_p : sa vitesse propre ; K : couplage entre personnes ; R_K : accord de tempo.</p>
+  <p class="src">Sources : Kuramoto 1975, Lecture Notes in Physics 39 (le modèle) · Strogatz 2000, Physica D 143:1-20, « From Kuramoto to Crawford » (seuil K_c = 2 / (π g(0))).</p>
+</div>
+
+<script>
+(function(){
+const ns='http://www.w3.org/2000/svg';
+const fmt=(x,d=2)=>x.toFixed(d).replace('.',',');
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function normals(n,r){const z=[];while(z.length<n){const u=Math.max(r(),1e-12),v=r();const m=Math.sqrt(-2*Math.log(u));z.push(m*Math.cos(2*Math.PI*v),m*Math.sin(2*Math.PI*v));}z.length=n;const mu=z.reduce((a,b)=>a+b,0)/n;return z.map(x=>x-mu);}
+const KCF=1.596;
+const iK=document.getElementById('iK'),iS=document.getElementById('iS');
+let K=+iK.value,sig=+iS.value;
+
+/* ---------- A : 40 points ---------- */
+const NA=40,zA=normals(NA,rng(7)),WBAR=0.7;
+let phA=new Float64Array(NA);
+function mix(){const r=rng((Math.random()*1e9)|0);for(let p=0;p<NA;p++)phA[p]=2*Math.PI*r();}
+mix();
+const svA=document.getElementById('svA'),CX=200,CY=200,RC=150;
+el('circle',{cx:CX,cy:CY,r:RC,fill:'none',stroke:'#2a2550','stroke-width':2},svA);
+el('circle',{cx:CX,cy:CY,r:RC*.5,fill:'none',stroke:'#2a2550','stroke-dasharray':'3 5'},svA);
+const tA=el('text',{x:CX+RC*.5+4,y:CY-4,fill:'#8f88c9','font-size':11,'font-family':'JetBrains Mono, monospace'},svA);tA.textContent='0,5';
+const t1=el('text',{x:CX+RC+4,y:CY-4,fill:'#8f88c9','font-size':11,'font-family':'JetBrains Mono, monospace'},svA);t1.textContent='1';
+const zmax=Math.max(...zA.map(Math.abs));
+const col=z=>{const s=(z/zmax+1)/2;const a=[110,150,255],b=[255,155,90];return`rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*s)).join(',')})`;};
+const dots=zA.map(z=>el('circle',{r:7,fill:col(z),stroke:'#14122b','stroke-width':1.5},svA));
+const arrow=el('line',{x1:CX,y1:CY,x2:CX,y2:CY,stroke:'#d8b25a','stroke-width':5,'stroke-linecap':'round'},svA);
+const head=el('circle',{cx:CX,cy:CY,r:6,fill:'#d8b25a'},svA);
+el('circle',{cx:CX,cy:CY,r:4,fill:'#f3e2b0'},svA);
+const lbA=el('text',{x:16,y:26,fill:'#f3e2b0','font-size':15,'font-family':'JetBrains Mono, monospace'},svA);
+let Rs=0,last=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stepA(dt){let c=0,s=0;for(let p=0;p<NA;p++){c+=Math.cos(phA[p]);s+=Math.sin(phA[p]);}c/=NA;s/=NA;
+ for(let p=0;p<NA;p++){const cp=Math.cos(phA[p]),sp=Math.sin(phA[p]);phA[p]+=dt*(WBAR+sig*zA[p]+K*(s*cp-c*sp));}
+ return [c,s];}
+function frame(ts){const dtw=last==null?1/60:Math.min(.05,(ts-last)/1000);last=ts;
+ let cs=[0,0];const sub=4,h=dtw*2.2/sub;for(let i=0;i<sub;i++)cs=stepA(h);
+ const R=Math.hypot(cs[0],cs[1]),psi=Math.atan2(cs[1],cs[0]);Rs+= (R-Rs)*Math.min(1,dtw*3);
+ for(let p=0;p<NA;p++){dots[p].setAttribute('cx',(CX+RC*Math.cos(phA[p])).toFixed(1));dots[p].setAttribute('cy',(CY-RC*Math.sin(phA[p])).toFixed(1));}
+ const ax=CX+RC*R*Math.cos(psi),ay=CY-RC*R*Math.sin(psi);
+ arrow.setAttribute('x2',ax.toFixed(1));arrow.setAttribute('y2',ay.toFixed(1));head.setAttribute('cx',ax.toFixed(1));head.setAttribute('cy',ay.toFixed(1));
+ lbA.textContent='R_K = '+fmt(Rs);
+ document.getElementById('eRA').textContent=fmt(Rs);
+ if(!reduce||ts<2000)requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+
+/* ---------- B : la courbe, N = 200 ---------- */
+const NB=200,zB=normals(NB,rng(42)),phB0=(()=>{const r=rng(99);return Array.from({length:NB},()=>2*Math.PI*r());})();
+const KS=Array.from({length:41},(_,i)=>i*0.125);
+function simR(Kv,sv){const ph=Float64Array.from(phB0),dt=0.05,T1=2400,T2=2400;let acc=0;const cs=new Float64Array(NB),sn=new Float64Array(NB);
+ for(let n=0;n<T1+T2;n++){let c=0,s=0;
+  for(let p=0;p<NB;p++){cs[p]=Math.cos(ph[p]);sn[p]=Math.sin(ph[p]);c+=cs[p];s+=sn[p];}c/=NB;s/=NB;
+  if(n>=T1)acc+=Math.hypot(c,s);
+  for(let p=0;p<NB;p++)ph[p]+=dt*(sv*zB[p]+Kv*(s*cs[p]-c*sn[p]));}
+ return acc/T2;}
+const svB=document.getElementById('svB');
+const NARROW=matchMedia('(max-width:600px)').matches,WB=NARROW?420:640;svB.setAttribute('viewBox','0 0 '+WB+' 340');
+const X0=NARROW?48:62,X1=WB-20,Y0=290,Y1=34,KX=k=>X0+k/5*(X1-X0),RY=r=>Y0-r*(Y0-Y1);
+const gStatic=el('g',{},svB),gCurve=el('g',{},svB),gMark=el('g',{},svB);
+const txt=(p,x,y,t,o={})=>{const e=el('text',{x,y,fill:'#b9b5d6','font-size':13,'font-family':'Inter, sans-serif',...o},p);e.textContent=t;return e;};
+for(const r of[0,.25,.5,.75,1]){el('line',{x1:X0,y1:RY(r),x2:X1,y2:RY(r),stroke:'#2a2550','stroke-dasharray':r%1?'3 5':''},gStatic);txt(gStatic,X0-8,RY(r)+4,fmt(r),{'text-anchor':'end','font-family':'JetBrains Mono, monospace','font-size':12});}
+for(let k=0;k<=5;k++)txt(gStatic,KX(k),Y0+20,String(k),{'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':12});
+txt(gStatic,X1,Y0+40,'K, le liant entre personnes',{'text-anchor':'end'});
+txt(gStatic,X0-40,Y1-14,'R_K, accord de tempo',{});
+let curve=[],job=0;
+const prog=txt(gStatic,X1,Y1-14,'',{'text-anchor':'end',fill:'#8f88c9','font-family':'JetBrains Mono, monospace','font-size':11});
+function drawCurve(){gCurve.replaceChildren();if(!curve.length)return;
+ let d='';curve.forEach((q,i)=>d+=(i?'L':'M')+KX(q[0]).toFixed(1)+' '+RY(q[1]).toFixed(1));
+ el('path',{d,fill:'none',stroke:'#8fd3ff','stroke-width':3,'stroke-linejoin':'round'},gCurve);
+ curve.forEach(q=>el('circle',{cx:KX(q[0]),cy:RY(q[1]),r:3.2,fill:'#8fd3ff'},gCurve));}
+function interp(k){if(curve.length<KS.length)return null;const i=Math.min(KS.length-2,Math.floor(k/0.125));const a=curve[i],b=curve[i+1];return a[1]+(b[1]-a[1])*(k-a[0])/(b[0]-a[0]);}
+function drawMarks(){gMark.replaceChildren();const Kc=KCF*sig;
+ el('line',{x1:KX(Kc),y1:Y1,x2:KX(Kc),y2:Y0,stroke:'#d8b25a','stroke-width':2.5,'stroke-dasharray':'7 5'},gMark);
+ const right=KX(Kc)>X1-110;
+ txt(gMark,KX(Kc)+(right?-8:8),Y0-12,'K_c = '+fmt(Kc),{fill:'#d8b25a','font-weight':600,'font-family':'JetBrains Mono, monospace','text-anchor':right?'end':'start'});
+ el('line',{x1:KX(K),y1:Y1,x2:KX(K),y2:Y0,stroke:'#b08cff','stroke-width':1.5},gMark);
+ const r=interp(K);if(r!=null){el('circle',{cx:KX(K),cy:RY(r),r:6,fill:'none',stroke:'#b08cff','stroke-width':2.5},gMark);}
+}
+function ecr(){const Kc=KCF*sig;
+ document.getElementById('vK').textContent=fmt(K);document.getElementById('vS').textContent=fmt(sig);
+ document.getElementById('eKc').textContent=fmt(Kc);document.getElementById('eRat').textContent=fmt(K/Kc);
+ const r=interp(K);document.getElementById('eRB').textContent=r==null?'calcul…':fmt(r);
+ const lo=interp(Kc/2),hi=2*Kc<=5?interp(2*Kc):null;
+ document.getElementById('eLow').textContent=lo==null?'calcul…':fmt(lo);
+ document.getElementById('eHigh').textContent=curve.length<KS.length?'calcul…':(hi==null?'hors axe':fmt(hi));}
+function sweep(){const my=++job,sv=sig;curve=[];drawCurve();let i=0;
+ function chunk(){if(my!==job)return;const t0=performance.now();
+  while(i<KS.length&&performance.now()-t0<30){curve.push([KS[i],simR(KS[i],sv)]);i++;}
+  prog.textContent=i<KS.length?'calcul '+i+' / '+KS.length:'N = 200 · σ_ω = '+fmt(sv);
+  drawCurve();drawMarks();ecr();if(i<KS.length)setTimeout(chunk,0);else window.__curveDone=true;}
+ window.__curveDone=false;setTimeout(chunk,0);}
+iK.oninput=()=>{K=+iK.value;drawMarks();ecr();};
+let tS=null;iS.oninput=()=>{sig=+iS.value;drawMarks();ecr();clearTimeout(tS);tS=setTimeout(sweep,150);};
+document.getElementById('mix').onclick=mix;
+window.__curve=()=>curve;
+drawMarks();ecr();sweep();
+})();
+</script>
+
+</body></html>

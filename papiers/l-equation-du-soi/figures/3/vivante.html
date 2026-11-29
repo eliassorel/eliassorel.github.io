@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le chemin du soi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#120f29;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9;--b2:#5fb8e0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.plot{background:var(--nuit);border-radius:14px;padding:10px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+button[aria-pressed="true"]{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+input[type=range]{width:100%;accent-color:var(--vio)}
+.ecrins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .k{font-size:.68rem;color:#b9b5d6;letter-spacing:.06em;text-transform:uppercase}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.mol{display:grid;grid-template-columns:1em minmax(0,1fr) 5.5em 6em;gap:8px;align-items:center}
+.mol .bar{height:6px;border-radius:3px;background:var(--line);position:relative}
+.mol .bar i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;margin-left:-6px}
+.mol .pk{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--mute);text-align:right}
+.dot{width:10px;height:10px;border-radius:50%}
+.story{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.story .g{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.2rem;color:var(--orT)}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 2 · L'Équation du soi · le soi au fil d'une journée · 23/10/2026</span>
+  <h1>Le chemin du soi sur 24 heures</h1>
+  <p>Chaque molécule suit son propre cycle, avec son heure de pic. Aucune ne regarde les autres. Pourtant, lu dans le plan (S, Δ), le soi dessine une boucle : la même chaque jour, jamais tout à fait la même.</p>
+
+  <div class="grid">
+    <div class="plot"><svg id="sv" viewBox="0 0 620 560" role="img" aria-label="Boucle du soi dans le plan S, Delta sur 24 heures"></svg></div>
+    <div class="panel">
+      <div class="story">
+        <span class="lab">Ce que tu regardes</span>
+        <p class="g" id="g">La nuit, le bain monte.</p>
+        <p id="txt"></p>
+      </div>
+      <div class="ecrins">
+        <div class="ecrin"><div class="k">Heure</div><div class="n" id="oH">00 h</div></div>
+        <div class="ecrin"><div class="k">Place S</div><div class="n" id="oS">0,50</div></div>
+        <div class="ecrin"><div class="k">Écart Δ</div><div class="n" id="oD">0,00</div></div>
+      </div>
+      <div class="ctl">
+        <button id="play" aria-pressed="true">⏸ pause</button>
+        <button id="b2" aria-pressed="false">🌙 un soi du soir</button>
+      </div>
+      <label class="lab" for="hr">Glisse l'heure</label>
+      <input id="hr" type="range" min="0" max="24" step=".05" value="0">
+      <div class="box">
+        <span class="lab">Les billes du bain · heure du pic</span>
+        <div id="mols"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="pierre">« Ce qu'on appelle stable, c'est un mouvement qui se tient, pas une immobilité. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">Heures de pic, ordres de grandeur ÉTABLIS : mélatonine vers 3 h, cortisol vers 8 h (pic du réveil), testostérone le matin, prolactine et TSH la nuit, hormone de croissance au début du sommeil, leptine la nuit. Amplitudes et formes : inventées pour l'image (SIMULÉ). Le « soi du soir » décale toutes les horloges de 2 h et change deux amplitudes : même loi, autre boucle. S = moyenne des places ; Δ = différence moyenne de Gini, paire par paire.</p>
+</div>
+
+<script>
+(function(){
+const MOL=[
+ {n:'Mélatonine',c:'#8fa2ff',pk:3,a:.38},
+ {n:'Cortisol',c:'#ff9b6b',pk:8,a:.34},
+ {n:'Testostérone',c:'#7fe0b0',pk:8.5,a:.16},
+ {n:'Prolactine',c:'#ff8fc0',pk:4,a:.2},
+ {n:'TSH',c:'#c9a2ff',pk:1.5,a:.18},
+ {n:'Hormone de croissance',c:'#ffd36b',pk:0.5,a:.3,sharp:true},
+ {n:'Leptine',c:'#9fe3e8',pk:1,a:.14}];
+let alt=false,t=0,playing=true;
+function u(m,h,shift,ia){const pk=m.pk+shift;let x=Math.cos(2*Math.PI*(h-pk)/24);
+ if(m.sharp)x=Math.exp(-Math.pow(((h-pk+36)%24-12)/2.2,2))*2-1; // pic court
+ const amp=m.a*(ia&&(m.n==='Cortisol'||m.n==='Mélatonine')?.7:1);return .5+amp*x;}
+function read(h,shift,ia){const us=MOL.map(m=>u(m,h,shift,ia));const S=us.reduce((a,b)=>a+b,0)/us.length;let s=0,n=us.length;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)s+=Math.abs(us[i]-us[j]);return{us,S,D:2*s/(n*(n-1))};}
+const ns='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+const X0=70,X1=590,Y0=490,Y1=40,SMIN=.25,SMAX=.7,DMIN=.05,DMAX=.3;
+const X=s=>X0+(s-SMIN)/(SMAX-SMIN)*(X1-X0),Y=d=>Y0-(d-DMIN)/(DMAX-DMIN)*(Y0-Y1);
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;}
+function hourCol(h){const night=(h<6||h>=21);return night?'#6f86ff':(h<12?'#f3c766':'#ffb36b');}
+let gLoop,gAlt,dot,dotLab;
+function build(){sv.replaceChildren();
+ // axes
+ for(let s=.3;s<=.701;s+=.1){el('line',{x1:X(s),y1:Y1,x2:X(s),y2:Y0,stroke:'#2a2550'});const tx=el('text',{x:X(s),y:Y0+20,fill:'#b9b5d6','font-size':12,'text-anchor':'middle','font-family':'Inter, sans-serif'});tx.textContent=s.toFixed(2).replace('.',',');}
+ for(let d=.1;d<=.301;d+=.05){el('line',{x1:X0,y1:Y(d),x2:X1,y2:Y(d),stroke:'#2a2550'});const ty=el('text',{x:X0-10,y:Y(d)+4,fill:'#b9b5d6','font-size':12,'text-anchor':'end','font-family':'Inter, sans-serif'});ty.textContent=d.toFixed(2).replace('.',',');}
+ const lx=el('text',{x:(X0+X1)/2,y:Y0+44,fill:'#e8e6f6','font-size':14,'text-anchor':'middle','font-family':'Inter, sans-serif'});lx.textContent='S · la place lue  →  plus haut dans les plages';
+ const ly=el('text',{x:18,y:(Y0+Y1)/2,fill:'#e8e6f6','font-size':14,'text-anchor':'middle','font-family':'Inter, sans-serif',transform:`rotate(-90 18 ${(Y0+Y1)/2})`});ly.textContent='Δ · l\'écart entre les billes  →';
+ gAlt=el('g',{});gLoop=el('g',{});
+ drawLoop(gLoop,0,1);if(alt)drawLoop(gAlt,2,.85,true);
+ dot=el('circle',{r:9,fill:'#d8b25a',stroke:'#fff6d8','stroke-width':2});
+ dotLab=el('text',{fill:'#f3e2b0','font-size':13,'font-family':'Inter, sans-serif','font-weight':600});}
+function drawLoop(g,shift,op,dash){for(let h=0;h<24;h+=.25){const a=read(h,shift,dash),b=read(h+.25,shift,dash);
+  el('line',{x1:X(a.S),y1:Y(a.D),x2:X(b.S),y2:Y(b.D),stroke:dash?'#5fb8e0':hourCol(h),'stroke-width':dash?3:4,'stroke-linecap':'round',opacity:op,...(dash?{'stroke-dasharray':'5 5'}:{})},g);}
+ if(!dash)for(const h of[0,3,6,8,12,17,21]){const a=read(h,shift);el('circle',{cx:X(a.S),cy:Y(a.D),r:3.5,fill:'#e8e6f6'},g);const t=el('text',{x:X(a.S)+8,y:Y(a.D)-8,fill:'#e8e6f6','font-size':12,'font-family':'Inter, sans-serif'},g);t.textContent=String(h).padStart(2,'0')+' h';}}
+const mols=document.getElementById('mols'),pins=[];
+MOL.forEach(m=>{const r=document.createElement('div');r.className='mol';r.innerHTML=`<span class="dot" style="background:${m.c}"></span><span style="min-width:0">${m.n}</span><span class="bar"><i style="background:${m.c}"></i></span><span class="pk">pic ≈ ${String(Math.floor(m.pk)).padStart(2,'0')} h${m.pk%1?'30':''}</span>`;mols.appendChild(r);pins.push(r.querySelector('i'));});
+const TXT=[[0,6,'La nuit, le bain monte.','La plupart de nos billes ont leur pic la nuit : mélatonine, prolactine, TSH, hormone de croissance, leptine. Le point du soi part vers le haut des plages. Le cortisol, lui, est au plus bas : il reste à l’écart.'],
+ [6,11,'Le réveil : l’écart est au plus grand.','Le cortisol et la testostérone montent pendant que les billes de la nuit redescendent. Elles se croisent dans des sens opposés : Δ atteint son maximum. Le point change de côté sans que rien ne le pousse.'],
+ [11,19,'L’après-midi : tout en bas, et serré.','Presque toutes les billes sont dans le bas de leur plage en même temps. La place S est au plus bas, et l’écart Δ aussi : le soi est serré, vers 17 h.'],
+ [19,24,'Le soir : la boucle se referme.','Tout repart vers la nuit. Demain, le chemin repassera presque au même endroit : stable parce qu’il bouge, pas parce qu’il s’arrête.']];
+const fmt=x=>x.toFixed(2).replace('.',',');
+const hr=document.getElementById('hr');hr.oninput=()=>{t=+hr.value;};
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.setAttribute('aria-pressed',playing);e.target.textContent=playing?'⏸ pause':'▶ lecture';};
+document.getElementById('b2').onclick=e=>{alt=!alt;e.target.setAttribute('aria-pressed',alt);build();};
+let last=performance.now();
+function frame(now){const dt=(now-last)/1000;last=now;if(playing){t=(t+dt*1.2)%24;hr.value=t;}
+ const r=read(t,0);dot.setAttribute('cx',X(r.S));dot.setAttribute('cy',Y(r.D));
+ dotLab.setAttribute('x',X(r.S)+14);dotLab.setAttribute('y',Y(r.D)+18);dotLab.textContent='le point du soi';
+ document.getElementById('oH').textContent=String(Math.floor(t)).padStart(2,'0')+' h';
+ document.getElementById('oS').textContent=fmt(r.S);document.getElementById('oD').textContent=fmt(r.D);
+ r.us.forEach((x,i)=>pins[i].style.left=(Math.max(0,Math.min(1,x))*100)+'%');
+ const s=TXT.find(q=>t>=q[0]&&t<q[1])||TXT[0];document.getElementById('g').textContent=s[2];document.getElementById('txt').textContent=s[3];
+ requestAnimationFrame(frame);}
+build();requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

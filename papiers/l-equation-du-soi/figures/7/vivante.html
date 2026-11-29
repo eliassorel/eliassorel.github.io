@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>La brisure et le verrou</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Figure 9 du papier : fond de page clair (photocopiable), zones de tracé et écrins en nuit. */
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#120f29;--or:#d8b25a;--orT:#8a6a1c;--vio:#7a5cc9;--ok:#2f9e74;--deb:#c9822b;--rouge:#d2553f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:"Cormorant Garamond",serif;font-size:1.45rem;margin:0;line-height:1.15}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.eq{font-family:"JetBrains Mono",monospace;font-size:.86rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-wrap:anywhere}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.plot{background:var(--nuit);border-radius:12px;padding:8px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.duo{display:flex;flex-direction:column;gap:18px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.plot.a{max-width:760px}
+@media (max-width:560px){.mini{grid-template-columns:1fr}#svA text,#svC text{font-size:26px}#svA tspan[font-size],#svC tspan[font-size]{font-size:17px}#svA text.opt,#svC text.opt{display:none}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{font-size:.88rem;display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
+.ctl input[type=range]{flex:1;min-width:0;accent-color:#b08a2e}
+.ctl output{font-family:"JetBrains Mono",monospace;font-size:.9rem;min-width:3.4em}
+button{font:600 .86rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+button.main{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+.etat{font-size:.92rem;min-height:2.6em}
+.tag{display:inline-block;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;padding:3px 8px;border-radius:999px;color:#fff;margin-right:6px;vertical-align:1px}
+.tag.ok{background:var(--ok)}.tag.sim{background:var(--vio)}.tag.mod{background:var(--deb)}
+.ecrins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.5rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.ecrin .k{font-size:.78rem;color:#b9b5d6}
+.src{color:var(--mute);font-size:.8rem}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+</style>
+
+<div class="wrap">
+  <span class="lab">Figure 9 · L'Équation du soi · la brisure et le verrou · 23/10/2026</span>
+  <h1>La brisure et le verrou</h1>
+  <p>Un niveau de base qui se tient seul, par sa propre boucle. Il a deux places stables, c<sub>L</sub> en bas et c<sub>H</sub> en haut, et entre elles une frontière, c<sub>U</sub>. Un choc fait sauter la bille. Si elle passe c<sub>U</sub>, elle reste en haut quand le choc s'arrête : c'est la brisure durable. Sinon, elle redescend : c'est une excursion. Brisure et verrou sont une seule mécanique.</p>
+  <p class="eq">τ dc/dt = b + B·F + V·H(c) − c &nbsp;·&nbsp; H(c) = c<sup>h</sup> / (K<sub>h</sub><sup>h</sup> + c<sup>h</sup>) &nbsp;·&nbsp; brisure : c⁺ = c⁻ + ρε<br>Valeurs de la page : V = 0,8 · K<sub>h</sub> = 0,5 · h = 4 · b = 0,1 · τ = 1</p>
+
+  <!-- A -->
+  <section class="pan">
+    <span class="lab">A · Le paysage</span>
+    <h2>La bille, sa frontière, et le saut</h2>
+    <p class="cap"><span class="tag sim">SIMULÉ</span>En haut, le paysage : la bille roule vers le creux le plus proche. En bas, q(c), la pente de ce paysage : là où q coupe zéro, la bille s'arrête. Le trait pointillé d'or montre où le choc posera la bille.</p>
+    <div class="plot"><svg id="svA" viewBox="0 0 620 445" role="img" aria-label="Paysage du niveau de base, ses trois racines et la bille"></svg></div>
+    <div class="ctl">
+      <label>ρε, taille du saut <input id="rho" type="range" min="0.05" max="0.8" step="0.01" value="0.3"><output id="rhoO">0,30</output></label>
+      <button class="main" id="choc">💥 Choc</button>
+      <button id="reset">↺ Remettre en c<sub>L</sub></button>
+    </div>
+    <p class="etat" id="etatA"></p>
+    <div class="ecrins" id="ecA"></div>
+  </section>
+
+  <div class="duo">
+    <!-- B -->
+    <section class="pan">
+      <span class="lab">B · Dans le temps</span>
+      <h2>Petit choc, grand choc</h2>
+      <p class="cap"><span class="tag sim">SIMULÉ</span>La bande claire : le stress (B·F = 0,05), qui s'ouvre avec le saut. Avant, pendant, après. Le petit saut redescend ; le grand reste en haut quand le stress est fini.</p>
+      <div class="mini">
+        <div class="plot"><svg id="svB1" viewBox="0 0 300 300" role="img" aria-label="Petit choc dans le temps"></svg></div>
+        <div class="plot"><svg id="svB2" viewBox="0 0 300 300" role="img" aria-label="Grand choc dans le temps"></svg></div>
+      </div>
+      <button id="rejB">▶ Rejouer</button>
+    </section>
+
+    <!-- C -->
+    <section class="pan">
+      <span class="lab">C · L'hystérésis</span>
+      <h2>À la montée, à la descente</h2>
+      <p class="cap"><span class="tag sim">SIMULÉ</span><span class="tag mod">MODÈLE À TESTER</span>Le forçage F monte lentement, puis redescend. La bille suit la branche du bas, saute, puis suit la branche du haut bien plus loin au retour. Pour un même F, deux réponses : elle dépend du chemin.</p>
+      <div class="plot a"><svg id="svC" viewBox="0 0 600 440" role="img" aria-label="Niveau d'équilibre en fonction du forçage, à la montée et à la descente"></svg></div>
+      <button id="rejC">▶ Rejouer</button>
+    </section>
+  </div>
+
+  <section class="pan">
+    <span class="lab">Le test qui sépare brisure et glissement lent</span>
+    <p>Un glissement lent suit F à l'aller et au retour sur la même courbe. Une brisure laisse deux branches : en remettant F à sa valeur de départ, le niveau ne revient pas. Les mesures ci-dessous, chez le rat, montrent une réponse au stress qui monte vite et qui revient : une excursion. La boucle n'a pas été mesurée ; c'est la forme que le modèle prédit et qu'un protocole de montée et descente du stress peut tester.</p>
+    <div class="ecrins">
+      <div class="ecrin"><div class="n">≈ 15 → ≈ 140 ng/mL</div><div class="k">corticostérone en 20 min de contention · rat · ÉTABLI</div></div>
+      <div class="ecrin"><div class="n">40 min</div><div class="k">après, retour au niveau de base · rat · ÉTABLI</div></div>
+      <div class="ecrin"><div class="n">1 à 5 min</div><div class="k">noradrénaline et adrénaline à leur pic · rat · ÉTABLI</div></div>
+      <div class="ecrin"><div class="n">MODÈLE</div><div class="k">la boucle d'hystérésis : à tester, pas une mesure</div></div>
+    </div>
+  </section>
+
+  <p class="pierre">« La brisure est l'événement, le verrou est ce qui empêche de revenir. »<br><span class="sig">Elias Sorel, 2026</span></p>
+  <p class="cap">Courbes et chiffres des panneaux A, B, C : SIMULÉS par la page à partir de l'équation, avec les valeurs posées en tête ; ils donnent la forme, pas des données. Les racines c<sub>L</sub>, c<sub>U</sub>, c<sub>H</sub> et les deux bords de la boucle sont calculés ici. Chiffres de l'encadré du test : mesurés chez le rat (ÉTABLI). La bille ne veut rien : elle suit la pente.</p>
+  <p class="src">Sources : Stamper et al. 2015, Stress 18:76-87 · DeTurck et Vogel 1980, Pharmacol Biochem Behav 13:129-131.</p>
+</div>
+
+<script>
+(function(){
+const V=0.8,K=0.5,h=4,b=0.1,BF_STRESS=0.05;
+const H=c=>{c=Math.max(c,0);const p=Math.pow(c,h);return p/(Math.pow(K,h)+p);};
+const q=(c,s)=>s+V*H(c)-c;
+const fmt=(x,d=2)=>x.toFixed(d).replace('-','−').replace('.',',');
+const ns='http://www.w3.org/2000/svg';
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function mk(sv){return (t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e;};}
+function txt(el,x,y,t,o={}){const e=el('text',{x,y,fill:'#b9b5d6','font-size':15,'font-family':'Inter, sans-serif',...o});e.textContent=t;return e;}
+// racines de q(c,s) sur [0, 1,5]
+function roots(s){const r=[];let N=3000,pc=0,pv=q(0,s);if(Math.abs(pv)<1e-12)r.push(0);
+ for(let i=1;i<=N;i++){const c=1.5*i/N,v=q(c,s);if(v===0){r.push(c);}else if(pv*v<0){let lo=pc,hi=c;for(let k=0;k<50;k++){const m=(lo+hi)/2;(q(lo,s)*q(m,s)<=0)?hi=m:lo=m;}r.push((lo+hi)/2);}pc=c;pv=v;}return r;}
+const R0=roots(b),cL=R0[0],cU=R0[1],cH=R0[2],seuil=cU-cL;
+// bords de la boucle : extrêmes locaux de g(c) = c − V·H(c)
+let gmax=-1,gmin=9,cmax=0,cmin=0;{let prev=null;for(let i=1;i<1500;i++){const c=i/1000,g=c-V*H(c);if(c<cU&&g>gmax){gmax=g;cmax=c;}if(c>cU&&c<1.2&&g<gmin){gmin=g;cmin=c;}}}
+const Fup=gmax-b,Fdn=gmin-b;
+
+/* ---------- A ---------- */
+const svA=document.getElementById('svA'),eA=mk(svA);
+const AX0=50,AX1=600,cx=c=>AX0+c*(AX1-AX0);
+const N=600,Ug=[0];for(let i=1;i<=N;i++){const c0=(i-1)/N,c1=i/N;Ug.push(Ug[i-1]-(q(c0,b)+q(c1,b))/2/N);}
+const Umin=Math.min(...Ug),Umax=Math.max(...Ug);
+const UY0=40,UY1=225,uy=u=>UY0+(Umax-u)/(Umax-Umin)*(UY1-UY0);
+const Uat=c=>{const x=Math.max(0,Math.min(1,c))*N,i=Math.min(N-1,Math.floor(x)),f=x-i;return Ug[i]*(1-f)+Ug[i+1]*f;};
+const qmax=0.12,qmin=-0.16,QY0=265,QY1=375,qy=v=>QY0+(qmax-v)/(qmax-qmin)*(QY1-QY0);
+let landEl,ballEl,ballHi,markEl,markTx;
+function drawA(){svA.replaceChildren();
+ // zones
+ eA('rect',{x:cx(cU),y:UY0-20,width:cx(1)-cx(cU),height:QY1-UY0+20,fill:'#3a2a1a',opacity:.35});
+ txt(eA,cx(cU)+8,UY0-4,'',{fill:'#e3c37a','font-size':14}).innerHTML='au-delà de c<tspan font-size="10" dy="4">U</tspan>';
+ // paysage
+ let d='';for(let i=0;i<=N;i+=2)d+=(i?'L':'M')+cx(i/N).toFixed(1)+' '+uy(Ug[i]).toFixed(1);
+ eA('path',{d,fill:'none',stroke:'#cfc8ff','stroke-width':3.5,'stroke-linecap':'round'});
+ txt(eA,AX0,UY0-4,'paysage',{fill:'#8f88c9','font-size':14});
+ // q(c)
+ eA('line',{x1:AX0,y1:qy(0),x2:AX1,y2:qy(0),stroke:'#4a4380','stroke-width':1.5});
+ let dq='';for(let i=0;i<=N;i+=2){const c=i/N;dq+=(i?'L':'M')+cx(c).toFixed(1)+' '+qy(q(c,b)).toFixed(1);}
+ eA('path',{d:dq,fill:'none',stroke:'#8fa2ff','stroke-width':2.5});
+ txt(eA,AX0,QY0-8,'q(c), la pente',{fill:'#8fa2ff','font-size':14});
+ txt(eA,AX0-6,qy(0)+5,'0',{'text-anchor':'end','font-size':13});
+ // racines
+ [[cL,'c','L','#8fa2ff',true],[cU,'c','U','#ff7a64',false],[cH,'c','H','#ff9b6b',true]].forEach(([c,a,s,col,st])=>{
+  eA('line',{x1:cx(c),y1:uy(Uat(c))+8,x2:cx(c),y2:qy(0),stroke:col,'stroke-width':1.2,'stroke-dasharray':'3 5',opacity:.7});
+  eA('circle',{cx:cx(c),cy:qy(0),r:6,fill:st?col:'#120f29',stroke:col,'stroke-width':2.5});
+  const t=txt(eA,cx(c),QY1+26,'',{fill:col,'text-anchor':'middle','font-family':'JetBrains Mono, monospace','font-size':15});
+  t.innerHTML=`${a}<tspan font-size="11" dy="4">${s}</tspan><tspan dy="-4"> = ${fmt(c)}</tspan>`;});
+ txt(eA,AX1,QY1+26+20,'plein : stable · creux : frontière',{class:'opt','text-anchor':'end',fill:'#8f88c9','font-size':13});
+ // repère de destination
+ markEl=eA('line',{stroke:'#d8b25a','stroke-width':2,'stroke-dasharray':'6 5',y1:UY0,y2:QY1});
+ markTx=txt(eA,0,UY1+22,'',{fill:'#d8b25a','font-size':14});
+ ballHi=eA('circle',{r:16,fill:'none',stroke:'#d8b25a','stroke-width':2,opacity:0});
+ ballEl=eA('circle',{r:11,fill:'#d8b25a'});
+}
+drawA();
+const rho=document.getElementById('rho'),rhoO=document.getElementById('rhoO'),etat=document.getElementById('etatA');
+let st={c:cL,mode:'rest',from:0,to:0,k:0};
+function place(){const c=st.c;let y=uy(Uat(Math.min(c,1)))-12;
+ if(st.mode==='jump'){y-=Math.sin(Math.PI*st.k)*60;}
+ ballEl.setAttribute('cx',cx(Math.min(c,1)));ballEl.setAttribute('cy',y);ballHi.setAttribute('cx',cx(Math.min(c,1)));ballHi.setAttribute('cy',y);}
+let quiet=false;
+function mark(){const r=+rho.value;rhoO.textContent=fmt(r);const dest=Math.min(st.c+r,1);
+ markEl.setAttribute('x1',cx(dest));markEl.setAttribute('x2',cx(dest));
+ markTx.setAttribute('x',Math.min(cx(dest)+6,AX1-230));markTx.textContent='arrivée : '+fmt(dest);
+ if(st.mode==='rest'&&!quiet){const fromL=Math.abs(st.c-cL)<0.02;
+  if(fromL)etat.innerHTML=(st.c+r>cU?`<b>Prédiction :</b> ${fmt(st.c)} + ${fmt(r)} = ${fmt(st.c+r)}, au-delà de c<sub>U</sub> = ${fmt(cU)}. Brisure durable.`:`<b>Prédiction :</b> ${fmt(st.c)} + ${fmt(r)} = ${fmt(st.c+r)}, en deçà de c<sub>U</sub> = ${fmt(cU)}. Excursion, retour en c<sub>L</sub>.`);}}
+let last=0;
+function loop(t){const dt=Math.min(0.05,(t-last)/1000||0);last=t;
+ if(st.mode==='jump'){st.k+=dt/0.45;st.c=st.from+(st.to-st.from)*Math.min(st.k,1);if(st.k>=1){st.k=0;st.mode='relax';}}
+ else if(st.mode==='relax'){for(let i=0;i<8;i++)st.c+=q(st.c,b)*dt*0.9;
+  const end=Math.abs(st.c-cL)<0.003||Math.abs(st.c-cH)<0.003;
+  if(end){st.mode='rest';const up=st.c>cU;
+   etat.innerHTML=up?`<span class="tag sim">SIMULÉ</span><b>Brisure durable.</b> La bille a passé c<sub>U</sub> = ${fmt(cU)} ; le choc fini, elle reste en c<sub>H</sub> = ${fmt(cH)}.`:`<span class="tag sim">SIMULÉ</span><b>Excursion.</b> La bille n'a pas passé c<sub>U</sub> = ${fmt(cU)} ; elle est revenue en c<sub>L</sub> = ${fmt(cL)}.`;
+   ballHi.setAttribute('opacity',up?1:0);quiet=true;mark();quiet=false;}}
+ place();if(st.mode!=='rest')requestAnimationFrame(loop);else running=false;}
+let running=false;
+function go(){if(!running){running=true;last=performance.now();requestAnimationFrame(loop);}}
+document.getElementById('choc').onclick=()=>{const r=+rho.value;st.from=st.c;st.to=Math.min(st.c+r,1);st.k=0;st.mode='jump';ballHi.setAttribute('opacity',0);
+ etat.innerHTML=`Saut de ${fmt(r)} : de ${fmt(st.from)} à ${fmt(st.to)}.`;if(RM){st.c=st.to;st.mode='relax';}go();};
+document.getElementById('reset').onclick=()=>{st={c:cL,mode:'rest',from:0,to:0,k:0};ballHi.setAttribute('opacity',0);place();mark();};
+rho.oninput=mark;place();mark();
+document.getElementById('ecA').innerHTML=[[fmt(cL),'c<sub>L</sub>, place stable du bas'],[fmt(cU),'c<sub>U</sub>, la frontière'],[fmt(cH),'c<sub>H</sub>, place stable du haut'],['ρε > '+fmt(seuil),'saut qui passe la frontière, depuis c<sub>L</sub>']]
+ .map(e=>`<div class="ecrin"><div class="n">${e[0]}</div><div class="k">${e[1]} · SIMULÉ</div></div>`).join('');
+
+/* ---------- B ---------- */
+const T=14,T0=3,T1=7;
+function simB(r){const out=[];let c=cL,dt=0.005,jumped=false;for(let t=0;t<=T+1e-9;t+=dt){
+ if(!jumped&&t>=T0){c+=r;jumped=true;out.push([t,c-r]);}
+ const s=b+((t>=T0&&t<T1)?BF_STRESS:0);c+=q(c,s)*dt;if(Math.round(t/dt)%10===0)out.push([t,c]);}return out;}
+function drawB(id,r,title,col){const sv=document.getElementById(id),e=mk(sv);sv.replaceChildren();
+ const X0=40,X1=290,Y0=250,Y1=50,X=t=>X0+t/T*(X1-X0),Y=c=>Y0-c/1*(Y0-Y1);
+ e('rect',{x:X(T0),y:Y1,width:X(T1)-X(T0),height:Y0-Y1,fill:'#ffd36b',opacity:.12});
+ txt(e,(X(T0)+X(T1))/2,Y1-6,'stress',{'text-anchor':'middle',fill:'#ffd36b','font-size':15});
+ [[cL,'#8fa2ff','L'],[cU,'#ff7a64','U'],[cH,'#ff9b6b','H']].forEach(([c,k,s])=>{e('line',{x1:X0,y1:Y(c),x2:X1,y2:Y(c),stroke:k,'stroke-dasharray':'4 5',opacity:.65});
+  const t=txt(e,X0-4,Y(c)+5,'',{'text-anchor':'end',fill:k,'font-size':15,'font-family':'JetBrains Mono, monospace'});t.innerHTML=`c<tspan font-size="11" dy="4">${s}</tspan>`;});
+ txt(e,X0,26,title,{fill:col,'font-weight':600,'font-size':17});
+ txt(e,X1,Y0+24,'temps →',{'text-anchor':'end','font-size':14});
+ const pts=simB(r);let d='';pts.forEach((p,i)=>d+=(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(Math.min(p[1],1.05)).toFixed(1));
+ const p=e('path',{d,fill:'none',stroke:col,'stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const L=p.getTotalLength();if(!RM){p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 2.6s linear';p.style.strokeDashoffset=0;}
+ const end=pts[pts.length-1][1];
+ txt(e,X1,Y0+44,end>cU?'reste en haut : brisure':'revient : excursion',{'text-anchor':'end',fill:col,'font-size':14});
+}
+function playB(){drawB('svB1',0.25,'ρε = 0,25','#8fa2ff');drawB('svB2',0.55,'ρε = 0,55','#ff9b6b');}
+playB();document.getElementById('rejB').onclick=playB;
+
+/* ---------- C ---------- */
+const svC=document.getElementById('svC'),eC=mk(svC);
+const F0=-0.1,F1=0.2,CX0=70,CX1=580,CY0=370,CY1=50,fx=F=>CX0+(F-F0)/(F1-F0)*(CX1-CX0),fy=c=>CY0-c/1.1*(CY0-CY1);
+// branches
+const lo=[],mi=[],hi=[];for(let i=0;i<=300;i++){const F=F0+(F1-F0)*i/300,r=roots(b+F);
+ if(r.length===3){lo.push([F,r[0]]);mi.push([F,r[1]]);hi.push([F,r[2]]);}else if(r.length===1){(r[0]<cU?lo:hi).push([F,r[0]]);}}
+const pd=a=>a.map((p,i)=>(i?'L':'M')+fx(p[0]).toFixed(1)+' '+fy(p[1]).toFixed(1)).join('');
+// chemin quasi statique, montée puis descente
+const path=[];{let c=roots(b+F0)[0];const M=240;for(let k=0;k<=2*M;k++){const F=k<=M?F0+(F1-F0)*k/M:F1-(F1-F0)*(k-M)/M;
+ for(let i=0;i<400;i++)c+=q(c,b+F)*0.05;path.push([F,c,k<=M]);}}
+let animC=null;
+function drawC(){svC.replaceChildren();if(animC)cancelAnimationFrame(animC);
+ [0,0.5,1].forEach(v=>{eC('line',{x1:CX0,y1:fy(v),x2:CX1,y2:fy(v),stroke:'#2a2550'});txt(eC,CX0-8,fy(v)+5,fmt(v,1),{'text-anchor':'end','font-size':14});});
+ [-0.1,0,0.1,0.2].forEach(F=>{eC('line',{x1:fx(F),y1:CY0,x2:fx(F),y2:CY0+6,stroke:'#4a4380'});txt(eC,fx(F),CY0+24,fmt(F,1),{'text-anchor':'middle','font-size':14});});
+ txt(eC,CX1,CY0+48,'forçage B·F →',{'text-anchor':'end','font-size':15});
+ txt(eC,CX0,30,'c*, le niveau où la bille se pose',{'font-size':15});
+ // bande bistable
+ eC('rect',{x:fx(Fdn),y:CY1,width:fx(Fup)-fx(Fdn),height:CY0-CY1,fill:'#7a5cc9',opacity:.12});
+ eC('line',{x1:fx(0),y1:CY1,x2:fx(0),y2:CY0,stroke:'#d8b25a','stroke-width':1.5,'stroke-dasharray':'2 4'});
+ eC('path',{d:pd(lo),fill:'none',stroke:'#8fa2ff','stroke-width':3,opacity:.45});
+ eC('path',{d:pd(hi),fill:'none',stroke:'#ff9b6b','stroke-width':3,opacity:.45});
+ eC('path',{d:pd(mi),fill:'none',stroke:'#ff7a64','stroke-width':2,'stroke-dasharray':'5 6',opacity:.8});
+ txt(eC,fx(0.05)+6,fy(mi[Math.floor(mi.length*0.62)]?.[1]||0.4)-6,'',{fill:'#ff7a64','font-size':13}).innerHTML='frontière c<tspan font-size="10" dy="4">U</tspan>';
+ // deux réponses en F = 0
+ const r0=roots(b);[r0[0],r0[2]].forEach((c,i)=>{eC('circle',{cx:fx(0),cy:fy(c),r:7,fill:'#d8b25a'});
+  txt(eC,fx(0)-10,fy(c)+(i?-12:22),fmt(c),{'text-anchor':'end',fill:'#d8b25a','font-family':'JetBrains Mono, monospace','font-size':15});});
+ txt(eC,fx(0)+8,CY1+18,'même F, deux réponses',{fill:'#d8b25a','font-size':14});
+ const up=eC('path',{fill:'none',stroke:'#8fa2ff','stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const dn=eC('path',{fill:'none',stroke:'#ff9b6b','stroke-width':4.5,'stroke-linecap':'round','stroke-linejoin':'round'});
+ const dot=eC('circle',{r:9,fill:'#ffffff'});
+ const lgU=txt(eC,fx(F1)-4,fy(0.24),'↗ montée',{'text-anchor':'end',fill:'#8fa2ff','font-weight':600}),lgD=txt(eC,CX1,fy(0.76),'↙ descente',{'text-anchor':'end',fill:'#ff9b6b','font-weight':600,opacity:0});
+ const lab1=txt(eC,CX1,fy(0.58),'saut à '+fmt(Fup),{'text-anchor':'end',fill:'#cfc8ff','font-size':13,opacity:0});
+ const lab2=txt(eC,fx(Fdn)+8,fy(0.38),'retour à '+fmt(Fdn),{fill:'#cfc8ff','font-size':13,opacity:0});
+ let k=RM?path.length-1:0,t0=null;
+ function step(ts){if(t0===null)t0=ts;k=RM?path.length-1:Math.min(path.length-1,Math.floor((ts-t0)/1000*60));
+  const a=path.slice(0,k+1),u=a.filter(p=>p[2]),d=a.filter(p=>!p[2]);
+  up.setAttribute('d',pd(u));if(d.length)dn.setAttribute('d',pd([u[u.length-1],...d]));
+  const p=path[k];dot.setAttribute('cx',fx(p[0]));dot.setAttribute('cy',fy(p[1]));
+  if(p[2]&&p[0]>Fup+0.003)lab1.setAttribute('opacity',1);
+  if(!p[2]){lgD.setAttribute('opacity',1);}
+  if(!p[2]&&p[0]<Fdn-0.003)lab2.setAttribute('opacity',1);
+  if(k<path.length-1)animC=requestAnimationFrame(step);}
+ animC=requestAnimationFrame(step);
+}
+drawC();document.getElementById('rejC').onclick=drawC;
+window.__fig9={cL,cU,cH,seuil,Fup,Fdn};
+})();
+</script>
+
+</body></html>

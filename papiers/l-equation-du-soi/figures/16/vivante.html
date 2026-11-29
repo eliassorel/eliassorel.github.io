@@ -1,0 +1,189 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Le soi à deux calques</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--page:#f6f3ec;--fg:#1f2330;--mute:#5d6170;--line:#d9d2c4;--card:#fffdf8;--nuit:#120f29;--nuit2:#221c4a;--or:#d8b25a;--orT:#8a6a1c;--sens:#5fb8e0;--bain:#e886b4;--vio:#7a5cc9;--rouge:#d2553f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16151f;--fg:#ebe8f2;--mute:#a6a3b8;--line:#34314a;--card:#1d1b29;--orT:#e3c37a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+.lab{font-family:"JetBrains Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+p{margin:0;max-width:68ch}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.steps button{font:600 .88rem Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;min-height:40px}
+.steps button[aria-pressed="true"]{background:var(--nuit);color:#f3e2b0;border-color:var(--nuit)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:780px){.grid{grid-template-columns:1fr}}
+.scene{background:radial-gradient(circle at 50% 45%,var(--nuit2),var(--nuit));border-radius:14px;position:relative;min-width:0;touch-action:none;cursor:grab;overflow:hidden}
+.scene canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.hint{position:absolute;left:12px;bottom:10px;color:#9d98c4;font-size:.75rem}
+.tog{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tog button{font:600 .78rem Inter,sans-serif;border-radius:999px;padding:6px 11px;border:1px solid #3d3670;background:rgba(18,15,41,.7);color:#d9d4f5;cursor:pointer}
+.tog button.on.s{background:var(--sens);border-color:var(--sens);color:#06202c}
+.tog button.on.b{background:var(--bain);border-color:var(--bain);color:#2b0a1b}
+.panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.story{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.story h2{font-family:"Cormorant Garamond",serif;font-size:1.45rem;margin:0;line-height:1.15}
+.story .gifle{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;color:var(--orT)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:1.6em minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:.88rem}
+.row input{width:100%;accent-color:var(--vio)}
+.row .v{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.ecrins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ecrin{background:var(--nuit);color:#e8e6f6;border-radius:8px;padding:10px 12px;min-width:0}
+.ecrin .k{font-size:.68rem;color:#b9b5d6;letter-spacing:.06em;text-transform:uppercase}
+.ecrin .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.big{background:var(--nuit);color:#e8e6f6;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.big .n{font-family:"Cormorant Garamond",serif;color:var(--or);font-size:2rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.big .s{font-size:.78rem;color:#b9b5d6}
+.pierre{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;border-left:3px solid var(--or);padding-left:14px;max-width:70ch}
+.sig{color:var(--orT);font-size:.85rem;font-style:normal;font-family:Inter,sans-serif}
+.cap{color:var(--mute);font-size:.85rem}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--mute)}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+</style>
+
+<div class="wrap">
+  <span class="lab">Planche · L'Équation du soi · le pont des cubes · 23/10/2026</span>
+  <h1>Le soi, à deux calques</h1>
+  <p>Un seul cube, le réel. Un point au milieu, qui ne tient que par ses relations. Le premier calque dit ce qui entre ; le second, ce qui se tient. Posés l'un sur l'autre, ils font le soi.</p>
+
+  <div class="steps" role="group" aria-label="Les étapes">
+    <button data-s="0" aria-pressed="true">① Ce qui entre</button>
+    <button data-s="1" aria-pressed="false">② Ce qui se tient</button>
+    <button data-s="2" aria-pressed="false">③ Le calque</button>
+    <button data-s="3" aria-pressed="false">④ Le point bouge</button>
+    <button data-s="4" aria-pressed="false">⑤ Le retour</button>
+  </div>
+
+  <div class="grid">
+    <div class="scene" id="scene">
+      <canvas id="cv" width="900" height="900"></canvas>
+      <div class="tog"><button id="tS" class="s on">👁 calque des sens</button><button id="tB" class="b">🧪 calque du bain</button></div>
+      <span class="hint">Glisse pour tourner le cube</span>
+    </div>
+    <div class="panel">
+      <div class="story" id="story"></div>
+      <div class="box" id="facBox">
+        <span class="lab">Les facteurs · ce qui pousse</span>
+        <div id="facs"></div>
+      </div>
+      <div class="ecrins">
+        <div class="ecrin"><div class="k">Point S</div><div class="n" id="oS">0,50</div></div>
+        <div class="ecrin"><div class="k">Écart Δ</div><div class="n" id="oD">0,00</div></div>
+        <div class="ecrin"><div class="k">Le point a bougé de</div><div class="n" id="oP">0 %</div></div>
+      </div>
+      <div class="big" id="seuil">
+        <span class="k lab" style="color:#b9b5d6">🔥 Seuil de douleur à la chaleur</span>
+        <span class="n" id="oT">43,89 °C</span>
+        <span class="s">Après une nuit blanche : 43,89 → 42,47 °C, soit ≈ 1,4 °C plus tôt (Krause et coll., 2019, 25 personnes). ÉTABLI.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="leg">
+    <span><i style="background:var(--sens)"></i>les U des sens · le dehors qui entre</span>
+    <span><i style="background:var(--bain)"></i>les U du bain · le dedans qui se tient</span>
+    <span><i style="background:var(--or)"></i>le point du soi · il ne tire sur rien, il se lit</span>
+  </div>
+
+  <p class="pierre">« Le 1 n'est pas dans la substance, il est dans la loi. Une loi commune à deux mondes qui ne se touchent jamais, ce n'est plus une ressemblance : c'est une structure du réel. »<br><span class="sig">Elias Sorel, 2026 · pierre matrice</span></p>
+  <p class="cap">Fenêtres des sens : œil 400 à 700 nm, oreille 20 Hz à 20 kHz, peau 0,4 à ≈ 500 Hz (ÉTABLI). Dans chaque petit U, la bille flotte autour de son niveau de base (le fond), sans toucher les parois ; au-delà des bords, c'est le débordement. Poids entre facteurs et molécules : illustratifs (signes plausibles, valeurs inventées), pas des données. Le seuil de douleur, lui, est mesuré.</p>
+</div>
+
+<script>
+(function(){
+const STEPS=[
+ {t:'① Ce qui entre',g:'Le cube des sens dit où est le point.',p:'Le réel est le même pour tous. Ce qui change, c’est par où chacun y entre. Nos trois lignes : la lumière, le son, la peau. Chacune est un U posé quelque part sur son axe : on ne lit que ce qui tombe dedans.',s:true,b:false,f:false},
+ {t:'② Ce qui se tient',g:'Le cube du bain dit ce qui le tient.',p:'Dedans, chaque molécule vit dans son U. Elle oscille autour de son niveau de base, écrit par l’ADN, sans toucher les parois. Aucune ne connaît le soi.',s:false,b:true,f:false},
+ {t:'③ Le calque',g:'Pose l’un sur l’autre : c’est le soi.',p:'Même cube, même point. Ce qui entre et ce qui se tient, lus ensemble par un seul point. Le soi est le cube des sens tourné vers le dedans.',s:true,b:true,f:false},
+ {t:'④ Le point bouge',g:'Le cube des sens disait où ; le bain dit pourquoi.',p:'Monte un facteur. Les billes glissent dans leurs U, et le point du milieu se déplace avec elles. Il ne tire sur rien : il se lit à l’endroit où tout le pousse.',s:true,b:true,f:true},
+ {t:'⑤ Le retour',g:'Le dedans déplace aussi les U du dehors.',p:'Monte la nuit blanche. Le bain bouge, et la fenêtre de la peau avec lui : la douleur arrive plus tôt. Mesuré : 43,89 → 42,47 °C. La loi marche dans les deux sens.',s:true,b:true,f:true,nb:true}];
+const FAC=[{e:'☀️',n:'Lumière du jour'},{e:'🌙',n:'Nuit blanche'},{e:'🤝',n:'Contact'},{e:'🍽️',n:'Repas'}];
+const BILLES=[
+ {n:'Mélatonine',c:'#8fa2ff',a:[-.55,.45,-.25]},{n:'Cortisol',c:'#ff9b6b',a:[.55,.4,.2]},
+ {n:'Sérotonine',c:'#7fe0b0',a:[-.35,-.45,.5]},{n:'Dopamine',c:'#ffd36b',a:[.4,-.5,-.45]},
+ {n:'Ocytocine',c:'#ff8fc0',a:[-.5,-.1,-.6]},{n:'Noradrénaline',c:'#c9a2ff',a:[.5,.05,.6]}];
+const B=[[-.8,-.3,0,0],[.3,.5,-.3,0],[.5,-.2,.1,.3],[.1,-.2,.2,.4],[0,0,.8,.1],[.2,.4,0,-.1]];
+const SENS=[{e:'👁',n:'lumière',w:'400 à 700 nm',ax:0},{e:'👂',n:'son',w:'20 Hz à 20 kHz',ax:1},{e:'✋',n:'peau',w:'0,4 à ≈ 500 Hz',ax:2}];
+const f=[0,0,0,0];let step=0,showS=true,showB=false,rx=-.4,ry=.65,drag=null,auto=true;
+const facs=document.getElementById('facs'),inputs=[];
+FAC.forEach((F,k)=>{const r=document.createElement('label');r.className='row';
+ r.innerHTML=`<span>${F.e}</span><span style="min-width:0">${F.n}<input type="range" min="0" max="1" step=".01" value="0"></span><span class="v">0,00</span>`;
+ const i=r.querySelector('input'),v=r.querySelector('.v');i.addEventListener('input',()=>{f[k]=+i.value;v.textContent=fmt(f[k]);});inputs.push([i,v]);facs.appendChild(r);});
+function fmt(x,d=2){return x.toFixed(d).replace('.',',');}
+function setF(k,x){f[k]=x;inputs[k][0].value=x;inputs[k][1].textContent=fmt(x);}
+const tS=document.getElementById('tS'),tB=document.getElementById('tB');
+function syncTog(){tS.classList.toggle('on',showS);tB.classList.toggle('on',showB);}
+tS.onclick=()=>{showS=!showS;syncTog();};tB.onclick=()=>{showB=!showB;syncTog();};
+function setStep(s){step=s;const S=STEPS[s];showS=S.s;showB=S.b;syncTog();
+ document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===s));
+ document.getElementById('story').innerHTML=`<span class="lab">Étape ${s+1} sur 5</span><h2>${S.t}</h2><p class="gifle">${S.g}</p><p>${S.p}</p>`;
+ document.getElementById('facBox').style.opacity=S.f?1:.45;
+ if(s<3){for(let k=0;k<4;k++)setF(k,0);} if(s===3){setF(0,.8);setF(2,.6);setF(1,0);} if(s===4){setF(0,.2);setF(1,1);setF(2,0);}
+}
+document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>setStep(+b.dataset.s));
+const sc=document.getElementById('scene');
+sc.addEventListener('pointerdown',e=>{if(e.target.closest('.tog'))return;drag=[e.clientX,e.clientY];auto=false;sc.setPointerCapture(e.pointerId);sc.style.cursor='grabbing';});
+sc.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*.01;rx+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY];});
+const end=()=>{drag=null;sc.style.cursor='grab';setTimeout(()=>{if(!drag)auto=true;},2500);};
+sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end);
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=900,H=900;
+function rot(p){let[x,y,z]=p;const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);let x1=x*cy+z*sy,z1=-x*sy+z*cy;let y1=y*cx-z1*sx,z2=y*sx+z1*cx;return[x1,y1,z2];}
+function P(p){const r=rot(p),d=4.2,s=240*d/(d+r[2]);return[W/2+r[0]*s,H/2-r[1]*s,r[2],s/240];}
+const V=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+function gini(u){let s=0,n=u.length;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)s+=Math.abs(u[i]-u[j]);return 2*s/(n*(n-1));}
+let pt=[0,0,0];const t0=performance.now();
+function drawU(x,y,sc,col,u,ph,alpha){
+ // small U glyph in screen space, opening upward; ball floats inside, never touching
+ const w=34*sc,h=36*sc;ctx.globalAlpha=alpha;
+ ctx.strokeStyle=col;ctx.lineWidth=2.2*sc;ctx.beginPath();ctx.moveTo(x-w,y-h);ctx.bezierCurveTo(x-w,y+h*.9,x+w,y+h*.9,x+w,y-h);ctx.stroke();
+ ctx.strokeStyle='rgba(210,85,63,.9)';ctx.lineWidth=2*sc;[[x-w,y-h],[x+w,y-h]].forEach(q=>{ctx.beginPath();ctx.moveTo(q[0]-5*sc,q[1]);ctx.lineTo(q[0]+5*sc,q[1]);ctx.stroke();});
+ ctx.fillStyle='rgba(243,226,176,.7)';ctx.fillRect(x-4*sc,y+h*.62,8*sc,2*sc);
+ // ball: side by deviation, height grows with |deviation|, inset from wall
+ const dv=Math.max(-1.15,Math.min(1.15,(u-.5)*2)),over=Math.abs(dv)>1;
+ const r=7*sc,bx=x+dv*w*.72,by=y+h*.62-r-3*sc-Math.abs(dv)*h*1.25;
+ ctx.fillStyle=col;ctx.beginPath();ctx.arc(bx,by,r,0,7);ctx.fill();
+ if(over){ctx.strokeStyle='#ff7a64';ctx.lineWidth=2.5*sc;ctx.beginPath();ctx.arc(bx,by,r+4*sc,0,7);ctx.stroke();}
+ ctx.globalAlpha=1;}
+function frame(now){
+ const t=(now-t0)/1000;if(auto)ry+=.0025;
+ const u=BILLES.map((b,i)=>{let s=0;for(let k=0;k<4;k++)s+=B[i][k]*f[k];return .5+.5*s+.045*Math.sin(t*(.8+i*.21)+i*1.7);});
+ const S=u.reduce((a,b)=>a+b,0)/u.length,D=gini(u);
+ // the point is read where everything pushes it
+ let tgt=[0,0,0];if(showB){BILLES.forEach((b,i)=>{const d=(u[i]-.5);for(let k=0;k<3;k++)tgt[k]+=d*b.a[k]*.9;});}
+ for(let k=0;k<3;k++)pt[k]+=(tgt[k]-pt[k])*.08;
+ const moved=Math.min(100,Math.hypot(...pt)*100);
+ document.getElementById('oS').textContent=fmt(S);document.getElementById('oD').textContent=fmt(D);
+ document.getElementById('oP').textContent=Math.round(moved)+' %';
+ const T=43.89-1.42*f[1];document.getElementById('oT').textContent=fmt(T)+' °C';
+ ctx.clearRect(0,0,W,H);
+ // cube
+ E.forEach(([a,b])=>{const A=P(V[a]),Bq=P(V[b]);ctx.strokeStyle=`rgba(216,178,90,${.2+.35*(1-(A[2]+Bq[2]+2)/4)})`;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(Bq[0],Bq[1]);ctx.stroke();});
+ const items=[],Pp=P(pt);
+ // calque des sens: from each face to the point, with its window
+ if(showS)SENS.forEach((s,j)=>{const narrow=(s.ax===2)?f[1]:0;for(const sg of[-1,1]){const fc=[0,0,0];fc[s.ax]=sg;const A=P(fc);
+  items.push({z:(A[2]+Pp[2])/2,d(){ctx.strokeStyle=s.ax===2&&narrow>0?`rgba(255,122,100,${.5+.4*narrow})`:'rgba(95,184,224,.85)';ctx.lineWidth=3+2*narrow*(s.ax===2);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(Pp[0],Pp[1]);ctx.stroke();
+   // window band near the face
+   const mx=A[0]+(Pp[0]-A[0])*.18,my=A[1]+(Pp[1]-A[1])*.18;ctx.fillStyle='rgba(95,184,224,.18)';ctx.beginPath();ctx.arc(mx,my,(18-8*narrow*(s.ax===2))*A[3],0,7);ctx.fill();
+   if(sg>0){ctx.fillStyle='#d8eef8';ctx.font=`${Math.round(15*A[3])}px Inter, sans-serif`;ctx.fillText(`${s.e} ${s.n} · ${s.w}`,A[0]+10,A[1]-8);}}});}});
+ // calque du bain
+ if(showB)BILLES.forEach((b,i)=>{const Q=P(b.a);
+  if(showS&&STEPS[step].f){items.push({z:(Q[2]+Pp[2])/2+.01,d(){ctx.strokeStyle='rgba(232,134,180,.35)';ctx.lineWidth=1.4;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(Q[0],Q[1]);ctx.lineTo(Pp[0],Pp[1]);ctx.stroke();ctx.setLineDash([]);}});}
+  items.push({z:Q[2],d(){drawU(Q[0],Q[1],Q[3],b.c,u[i],t,1);ctx.fillStyle='#f1e6f5';ctx.font=`${Math.round(14*Q[3])}px Inter, sans-serif`;ctx.textAlign='center';ctx.fillText(b.n,Q[0],Q[1]+48*Q[3]);ctx.textAlign='left';}});});
+ // point du soi
+ items.push({z:Pp[2]-.05,d(){const r=(11+3*Math.sin(t*2))*Pp[3];const g=ctx.createRadialGradient(Pp[0],Pp[1],0,Pp[0],Pp[1],r*5);g.addColorStop(0,'rgba(216,178,90,.6)');g.addColorStop(1,'rgba(216,178,90,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(Pp[0],Pp[1],r*5,0,7);ctx.fill();
+  ctx.fillStyle='#d8b25a';ctx.beginPath();ctx.arc(Pp[0],Pp[1],r,0,7);ctx.fill();
+  const O=P([0,0,0]);if(moved>2){ctx.strokeStyle='rgba(243,226,176,.6)';ctx.setLineDash([3,4]);ctx.beginPath();ctx.arc(O[0],O[1],5,0,7);ctx.stroke();ctx.beginPath();ctx.moveTo(O[0],O[1]);ctx.lineTo(Pp[0],Pp[1]);ctx.stroke();ctx.setLineDash([]);}
+  ctx.fillStyle='#f3e2b0';ctx.font=`600 ${Math.round(15*Pp[3])}px Inter, sans-serif`;ctx.textAlign='center';ctx.fillText('point du soi',Pp[0],Pp[1]-r-12);ctx.textAlign='left';}});
+ items.sort((a,b)=>b.z-a.z).forEach(it=>it.d());
+ requestAnimationFrame(frame);}
+setStep(0);requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
