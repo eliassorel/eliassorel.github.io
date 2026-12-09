@@ -7,6 +7,7 @@
     'l-equation-du-soi': ['L\'Équation du soi', 'voyage à travers l\'individu', 'Libre arbitre · Déséquilibre · Soi', '#d8b25a'],
     'le-diamant': ['Le Diamant', 'ce qui vibre, se souvient, éclaire', 'Vibration · Mémoire · Lumière', '#c77dba'],
     'l-icosaedre': ['L\'Icosaèdre', 'ce qui s\'étage, se lit, résonne', 'Échelle · Perception · Résonance', '#9FD8CC'],
+    'le-cube': ['Le Cube', 'ce qui s\'étend, s\'écarte, s\'ouvre', 'Dimension · Écart · Vide', '#D9B87A'],
     'metaphysical-stones': ['Metaphysical Stones', 'l\'entre-deux', 'Les pierres', '#d8b25a'],
     'le-big-bang': ['Le Big Bang', 'l\'éclat qui aveugle', 'Cosmologie', '#8fb0e0'],
     'le-poulpe': ['Le poulpe', 'le corps distribué', 'Le bestiaire', '#c8963e'],

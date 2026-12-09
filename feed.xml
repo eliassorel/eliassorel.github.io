@@ -6,7 +6,15 @@
 <atom:link href="https://eliassorel.com/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Open preprints by Elias Sorel (French, with English abstracts) on the living world, matter and the cosmos. Each work has a DOI on Zenodo.</description>
 <language>en</language>
-<lastBuildDate>Sun, 29 Nov 2026 15:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 09:45:00 +0000</lastBuildDate>
+<item>
+<title>The Cube: what extends, spreads apart, opens (Dimension · Gap · Void)</title>
+<link>https://eliassorel.com/papiers/le-cube/</link>
+<guid isPermaLink="false">https://doi.org/10.5281/zenodo.24945519</guid>
+<pubDate>Wed, 09 Dec 2026 09:45:00 +0000</pubDate>
+<dc:creator>Elias Sorel</dc:creator>
+<description>Le Cube (The Cube) rests on one sentence, which the whole text measures: “The void is what is born when a dimension spreads apart.” It is the third master text, after Le Diamant and L'Icosaèdre. Part I, Dimension: a dimension is the space between two points. Part II, Gap: a held gap keeps things alive; stretched too far, it tears; in between, it makes form. Part III, Void: the void is not nothing, it is the interval that boundaries hold. One prediction: any living thing that grows in one piece beyond what diffusion allows takes at least one of four exits: the line, the sheet, the fold, the void. 63 figures including the 19 cubes of the senses, 198 references. DOI: https://doi.org/10.5281/zenodo.24945519</description>
+</item>
 <item>
 <title>The Equation of the Self: a journey through the individual (Free Will · Imbalance · Self), version 2</title>
 <link>https://eliassorel.com/papiers/l-equation-du-soi/</link>
