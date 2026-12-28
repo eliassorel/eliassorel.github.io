@@ -6,7 +6,15 @@
 <atom:link href="https://eliassorel.com/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Open preprints by Elias Sorel (French, with English abstracts) on the living world, matter and the cosmos. Each work has a DOI on Zenodo.</description>
 <language>en</language>
-<lastBuildDate>Wed, 09 Dec 2026 09:45:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 19:53:00 +0000</lastBuildDate>
+<item>
+<title>The Cube: what extends, spreads apart, opens (Dimension · Gap · Void), version 2</title>
+<link>https://eliassorel.com/papiers/le-cube/</link>
+<guid isPermaLink="false">https://doi.org/10.5281/zenodo.24945519#v2</guid>
+<pubDate>Mon, 28 Dec 2026 19:53:00 +0000</pubDate>
+<dc:creator>Elias Sorel</dc:creator>
+<description>Version 2 of Le Cube (The Cube): “The void is what is born when a dimension spreads apart.” New in this version, the faces hold through what crosses them: their upkeep is conditional, and holds where what rebuilds them equals what they lose. New cover, 22 boxed statements, 68 figures including the 19 cubes of the senses, 206 references. DOI: https://doi.org/10.5281/zenodo.24945519</description>
+</item>
 <item>
 <title>The Cube: what extends, spreads apart, opens (Dimension · Gap · Void)</title>
 <link>https://eliassorel.com/papiers/le-cube/</link>
